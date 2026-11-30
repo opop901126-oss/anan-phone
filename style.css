@@ -372,6 +372,18 @@
 .ap-dy-ent.ap-open .ap-dy-b{display:block;color:#45423E}
 .ap-dy-draft .ap-dy-b{color:#8E8B84;display:block}
 .ap-dy-cur{display:inline-block;width:1px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#24324A;animation:ap-cur 1.1s steps(1) infinite} /* 打到一半的小游標 */
+.ap-dy-day{border-top:1px solid #E4E0D7} /* 過完的天：收成一行，點了原地展開 */
+.ap-mtitle+.ap-dy-day{border-top:0}
+.ap-dy-row{display:flex;align-items:baseline;gap:6px;padding:10px 0;cursor:pointer}
+.ap-dy-s,.ap-dy-ar,.ap-dy-tm{font-family:"Noto Sans TC",sans-serif;font-size:11px;color:#8E8B84;flex:none}
+.ap-dy-ar{margin-left:auto}
+.ap-dy-new{flex:none;align-self:center;width:5px;height:5px;border-radius:50%;background:#4F5F7E;box-shadow:0 0 0 1px #24324A;transition:opacity .5s} /* 這次有新寫的那天 */
+.ap-dy-new.ap-gone{opacity:0}
+.ap-dy-day:not(.ap-open) .ap-dy-in{display:none}
+.ap-dy-in{padding:0 0 8px}
+.ap-dy-in .ap-dy-ent{border-top:1px dashed #E4E0D7;padding:8px 0 10px}
+.ap-dy-in .ap-dy-ent:first-child{border-top:0;padding-top:0}
+.ap-dy-tm{margin-bottom:2px}
 @keyframes ap-cur{50%{opacity:0}}
 /* 解鎖畫面：象牙紙中間一本小深藍書 */
 .ap-dy-lock{position:absolute;inset:0 0 0 10px;z-index:3;background:#F5F2EC;border-radius:0 18px 18px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-bottom:40px;box-sizing:border-box;cursor:pointer;transition:opacity .35s}
