@@ -1,4 +1,4 @@
-// 安安的小手機 v0.17.2（拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.17.2（拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -496,7 +496,7 @@
     if (id === 'phone') { telTab = 'call'; paintPhone(); } // 每次打開都先在「通話」分頁（從通知點進來也是）
     v.querySelector('.ap-vs').scrollTop = 0;
     v.hidden = false;
-    if (id === 'diary') { dyOpen = new Set(); const fx = focus && S().diary.items.find((x) => x.id === focus); if (fx) dyOpen.add(fx.day); paintDiary(); diaryLock(focus); root.querySelector('.ap-screen').classList.add('ap-lite'); return; } // 拾光手記：每次都先臉部解鎖
+    if (id === 'diary') { dyOpen = new Set(); const fx = focus && S().diary.items.find((x) => x.id === focus); if (fx) dyOpen.add(nightDay(fx.day, fx.time)); paintDiary(); diaryLock(focus); root.querySelector('.ap-screen').classList.add('ap-lite'); return; } // 拾光手記：每次都先臉部解鎖
 
     if (v.dataset.app === 'memo' && tab === 'memo') replayChecks();
     focusIn(v, focus);
@@ -808,6 +808,8 @@
     const k = diffDays(day, st) + 1;
     return k >= 1 ? `第${cnBig(k)}天` : slash(day);
   }
+  // 凌晨 0～5 點寫的算前一天（跟歲月成書分章一樣：一天＝起床到睡著）；只用在顯示
+  const nightDay = (day, time) => { const t = hm(time), d = dOf(day); if (!d || !t || +t.slice(0, 2) >= 5) return day; d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   // 「今天」＝聊天室劇情最新那則狀態欄 ⏳ 的日期（不是手機日期、也不是日記最後一篇的日期）；找不到 ⏳ 才用上次更新那天
   function storyToday() {
     const chat = ctx().chat || [];
@@ -816,11 +818,12 @@
       if (k < 0) continue;
       const seg = t.slice(k, k + 200).replace(/<[^>]*>/g, ' ').slice(0, 60);
       let m = seg.match(/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})/);
-      if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      const tm = hm(seg);
+      if (m) return nightDay(`${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`, tm);
       m = seg.match(/(\d{1,2})\s*[\/月]\s*(\d{1,2})/);
-      if (m) return `${String(nowDay()).slice(0, 4)}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+      if (m) return nightDay(`${String(nowDay()).slice(0, 4)}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`, tm);
     }
-    return nowDay();
+    return nightDay(nowDay(), S().lock.time);
   }
   // 劇情最新那天（還在過的）：一則一則攤開；過完的天：照日期收成一行，點了原地展開；新的在上面
   // 這次更新有新寫的那天（D.fresh）：先打開＋日期旁一顆小點；果果點開或滑到看過一次，小點就消失，下次打開就收起來
@@ -833,13 +836,13 @@
     const list = D.items.slice().sort((a, b) => (ord(a) < ord(b) ? 1 : -1));
     const days = [], grp = (day) => { let g = days.find((x) => x.day === day); if (!g) days.push(g = { day, items: [], draft: false }); return g; };
     if (D.draft) grp(D.draftDay || nowDay()).draft = true; // 草稿跟著它自己的日期走
-    list.forEach((x) => grp(x.day).items.push(x));
+    list.forEach((x) => grp(nightDay(x.day, x.time)).items.push(x));
     days.sort((a, b) => (a.day < b.day ? 1 : -1));
     const cur = '<i class="ap-dy-cur"></i>';
     const flat = (g) => (g.draft ? `<div class="ap-dy-ent ap-dy-draft"><div class="ap-dy-h"><span class="ap-dy-t">${esc(dayTitle(g.day))}</span><span class="ap-dy-d">${esc(slash(g.day) ? slash(g.day) + ' · ' : '')}草稿</span></div>`
       + `<div class="ap-dy-b">${esc(D.draft)}${cur}</div></div>` : '')
-      + g.items.map((x) => `<div class="ap-dy-ent" data-id="${x.id}"><div class="ap-dy-h"><span class="ap-dy-t">${esc(dayTitle(x.day))}</span>`
-        + `<span class="ap-dy-d">${esc(hasStart ? slash(x.day) : x.time || '')}</span></div><div class="ap-dy-b">${esc(x.body)}</div></div>`).join('');
+      + g.items.map((x) => `<div class="ap-dy-ent" data-id="${x.id}"><div class="ap-dy-h"><span class="ap-dy-t">${esc(dayTitle(g.day))}</span>`
+        + `<span class="ap-dy-d">${esc(hasStart ? slash(g.day) : x.time || '')}</span></div><div class="ap-dy-b">${esc(x.body)}</div></div>`).join('');
     const fold = (g) => {
       const fresh = D.fresh.includes(g.day);
       if (fresh) dyOpen.add(g.day);
@@ -2341,7 +2344,7 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     const d0 = D.draft, dd0 = D.draftDay, key = (t) => String(t || '').replace(/\s/g, '');
     if (typeof o.draft === 'string') {
       const nd = clean(o.draft, 40);
-      if (nd !== d0) { const goOn = d0 && nd && key(nd).startsWith(key(d0).slice(0, 6)); D.draft = nd; D.draftDay = nd ? (goOn ? dd0 : nowDay()) : ''; }
+      if (nd !== d0) { const goOn = d0 && nd && key(nd).startsWith(key(d0).slice(0, 6)); D.draft = nd; D.draftDay = nd ? (goOn ? dd0 : nightDay(nowDay(), S().lock.time)) : ''; }
     }
     const a = Array.isArray(o.add) ? o.add[0] : o.add;
     const body = cleanBody(typeof a === 'string' ? a : a?.body, 300);
@@ -2349,7 +2352,7 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     const k0 = key(d0).slice(0, 8), day = dd0 && k0.length >= 4 && key(body).includes(k0) ? dd0 : nowDay();
     const it = { id: 'd' + (++D.seq), day, time: hm(a?.time) || S().lock.time || '', body, mine: a?.mine === true };
     D.items.push(it);
-    D.fresh = [...new Set([...(Array.isArray(D.fresh) ? D.fresh : []), day])].slice(-10);
+    D.fresh = [...new Set([...(Array.isArray(D.fresh) ? D.fresh : []), nightDay(day, it.time)])].slice(-10);
     return it;
   }
   // 音樂：開新歌單 → 加歌（滿 30 首不能加；同歌單同名擋）→ 正在播放（換歌才回傳通知）
