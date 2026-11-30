@@ -1,4 +1,4 @@
-// 安安的小手機 v0.17.2（拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.17.3（備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -393,6 +393,8 @@
       if (lpEat(e)) return;
       const tab = e.target.closest('.ap-tab');
       if (tab) { showTab(tab.dataset.t); return; }
+      const fd = e.target.closest('.ap-march');
+      if (fd) { mArchOpen = !mArchOpen; keepScroll('memo', paintMemo); return; } // 收藏：點了原地展開／收起
       const it = e.target.closest('.ap-mi');
       if (it) { tapItem(it); return; }
       const t = e.target.closest('.ap-mtext, .ap-gr');
@@ -470,13 +472,13 @@
   // ===== App =====
   const READY = ['memo', 'trivia', 'web', 'cal', 'shop', 'food', 'diary', 'cam', 'phone', 'music', 'album', 'threads', 'secret', 'line']; // 已經做好、點得開的 App
   const VIEW = { trivia: 'memo' }; // 拾穗小集住在備忘錄裡（第一頁是捷徑）
-  let tab = 'memo';
+  let tab = 'memo', mArchOpen = false;
   const inApp = () => !!root.querySelector('.ap-view:not([hidden])');
   function openApp(id, focus) {
     const v = root.querySelector(`.ap-view[data-app="${VIEW[id] || id}"]`);
     if (!v) return;
     const hs = S(); if (hs.hdot[id]) { delete hs.hdot[id]; save(); root.querySelectorAll(`.ap-app[data-id="${id}"] .ap-hdot`).forEach((d) => d.remove()); } // 點進去，小點就消失
-    if (v.dataset.app === 'memo') { tab = id === 'trivia' ? 'trivia' : 'memo'; paintMemo(); }
+    if (v.dataset.app === 'memo') { tab = id === 'trivia' ? 'trivia' : 'memo'; mArchOpen = false; paintMemo(); } // 收藏每次打開都先收起來
     if (id === 'web') paintWeb();
     if (id === 'cal') prepCal(focus); // 一打開選今天；從通知點進來就選那件事的那天
     if (id === 'shop') prepShop(focus); // 從通知點進來：先切到那筆所在的分頁
@@ -553,8 +555,10 @@
     // 照時間排，新的在上面（同一時間的話，後寫的在上面）
     const key = (n) => `${n.day || ''} ${n.time || ''} ${String(+String(n.id).slice(1) || 0).padStart(6, '0')}`;
     const byNew = (a, b) => (key(a) < key(b) ? 1 : -1);
-    const pins = M.notes.filter((n) => n.pin).sort(byNew), today = M.notes.filter((n) => !n.pin).sort(byNew);
+    const pins = M.notes.filter((n) => n.pin && !n.arch).sort(byNew), today = M.notes.filter((n) => !n.pin).sort(byNew);
+    const arch = M.notes.filter((n) => n.arch).sort((a, b) => (+b.archAt || 0) - (+a.archAt || 0)); // 收藏：最近收進去的在上面
     const sec = (t, list) => (list.length ? `<div class="ap-msec">${t}</div>${list.map(memoNote).join('')}` : '');
+    const archSec = arch.length ? `<div class="ap-msec ap-march" role="button" aria-expanded="${mArchOpen}">收藏<span class="ap-mac">· ${arch.length} 則</span><span class="ap-maa">${mArchOpen ? '▾' : '▸'}</span></div>${mArchOpen ? arch.map(memoNote).join('') : ''}` : '';
     const G = S().grains.items.slice().sort((a, b) => b.no - a.no);
     const tr = tab === 'trivia';
     const tabs = `<div class="ap-tabs"><button type="button" class="ap-tab${tr ? '' : ' ap-on'}" data-t="memo">備忘錄</button><button type="button" class="ap-tab${tr ? ' ap-on' : ''}" data-t="trivia">拾穗小集</button></div>`;
@@ -566,7 +570,7 @@
       ${G.length ? '' : '<div class="ap-mempty">還沒有撿到麥穗。</div>'}` : `
       <div class="ap-meta">MEMO · ${headDate()}</div>
       <div class="ap-mtitle"><span class="ap-mdot"></span>備忘錄</div>
-      ${tabs}${sec('置頂', pins)}${sec('今天', today)}
+      ${tabs}${sec('置頂', pins)}${sec('今天', today)}${archSec}
       ${M.notes.length ? '' : '<div class="ap-mempty">還沒有記下什麼。</div>'}`;
   }
   function showTab(t) {
@@ -1871,7 +1875,9 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
     const card = [ch.description, ch.personality, ch.scenario].filter(Boolean).join('\n').slice(0, 6000);
     const recent = (c.chat || []).filter((m) => m && !m.is_system).slice(-Math.max(10, Math.min(60, s.auto.n)))
       .map((m) => `${m.is_user ? me : (m.name || him)}：${clean(m.mes, 2500)}`).join('\n\n');
-    const memoNow = s.memo.notes.map((n) => (n.kind === 'list'
+    const memoArchived = s.memo.notes.filter((n) => n.arch).map((n) => n.title); // 收藏只給標題（不重複寫就好）
+    const memoPinned = s.memo.notes.filter((n) => n.pin && !n.arch).length;
+    const memoNow = s.memo.notes.filter((n) => !n.arch).map((n) => (n.kind === 'list'
       ? { id: n.id, kind: 'list', pin: !!n.pin, title: n.title, items: (n.items || []).map((it) => ({ t: it.t, done: !!it.done })) }
       : { id: n.id, kind: 'text', pin: !!n.pin, title: n.title, body: n.body }));
     const grainsNow = s.grains.items.map((g) => ({ id: g.id, title: g.title, told: !!g.told })); // 只給標題，收很多穗也不會太重
@@ -1899,7 +1905,7 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
     const scEmpty = ['place', 'sweet', 'wed', 'sur', 'prop'].filter((k) => !SC.items.some((x) => x.tab === k));
     const scNow = { pages: Object.fromEntries(['place', 'sweet', 'wed', 'sur', 'prop'].map((k) => [k, SC.items.filter((x) => x.tab === k).map((x) => ({ id: x.id, title: x.title, done: x.done || undefined, hidden: x.hid || undefined, when: x.when || undefined, late: secLate(x) || undefined, unused: x.unused || undefined, lastNote: scLast(x.body) || undefined }))])),
       bingoLeft: scCells.filter((x) => !x.done).map((x) => ({ letter: x.L, title: x.t, lastNote: scLast(SC.bingo[x.L]) || undefined })) };
-    const now = { weather: L.weather, cal: calNow, battery: L.battery, quote: L.quote, notes: s.notes, memoDay: s.memo.day, memo: memoNow, grains: grainsNow,
+    const now = { weather: L.weather, cal: calNow, battery: L.battery, quote: L.quote, notes: s.notes, memoDay: s.memo.day, memo: memoNow, memoPinned, memoArchived, grains: grainsNow,
       web: { draft: s.web.draft, tabs: s.web.tabs, history: webNow }, shop: shopNow, food: foodNow, diary: diaryNow, cam: camNow, phone: telNow, music: musNow, album: albNow, threads: thNow, secret: scNow, line: lineNow() };
     const peekShop = [...s.shop.items, ...s.shop.card].filter((x) => s.shop.peek.includes(x.id)).map((x) => x.name || `${x.k}：${x.v}`);
     const peekFood = s.food.items.filter((x) => s.food.peek.includes(x.id)).map((x) => x.name);
@@ -1936,6 +1942,8 @@ ${JSON.stringify(now)}
    - check：劇情裡他已經做到的項目，寫成 {"id":"m3","i":0}（id 是那則備忘錄的 id，i 是第幾項，從 0 開始）。只能勾 memo 裡還沒勾的項目，沒有就給 []。
    - 如果劇情的日期跟 memoDay 不一樣（到了新的一天），沒有置頂的備忘錄會自動清掉，只留置頂；這次 add 的就是新的一天寫的。
    - 不要重複寫 memo 裡已經有的事；舊的置頂不用重寫。
+   - archive：把已經記熟、不用天天看的置頂收進「收藏」（收藏會一直留著，只是不放在最上面）。寫那則置頂備忘錄的 id，像 ["m3"]，最多 1 則；要不要收、收哪則由他決定。置頂現在有 memoPinned 則，超過 10 則時可以想一想要不要收一則；沒有想收的就給 []。
+   - memoArchived 是收藏裡的標題，已經記過了，不要再新增一樣的。
 7. grains：「拾穗小集」，他收冷知識的小本子（住在備忘錄裡）。他平常讀書、校稿、查典故時撿到有趣的冷知識，就一顆一顆收進來；收什麼、怎麼寫由他決定，用他的口吻。
    - add：這次撿到的新的一穗，最多 1 穗，不一定每次都有，沒有就給 null。title 15 字內；body 80 字內；cat 只能是 典故、歷史、植物、天文、動物 其中一個；src 是出處，12 字內（像在哪本書看到、誰教的、校稿時看到）；told：劇情裡他已經把這個冷知識說給 ${me} 聽過，就是 true。
    - 劇情裡他跟 ${me} 分享過的冷知識，可以收進來；小抄裡提到過、grains 裡還沒有的舊冷知識，也可以撿進來。
@@ -2004,7 +2012,7 @@ ${lineRule(me)}
 19. 全部用繁體中文、台灣用語。
 
 只輸出這個格式：
-{"date":"","time":"","weather":[{"place":"","temp":"","extra":""},{"place":"","temp":"","extra":""}],"cal":{"add":[{"day":"","time":"","title":"","body":"","cat":"work"}]},"battery":{"phone":0,"buds":0,"charging":false},"quote":"","notes":[{"app":"web","from":"","text":"","when":"","mine":false}],"memo":{"add":[{"kind":"text","title":"","body":"","items":[],"pin":false,"time":"","mine":false}],"check":[]},"grains":{"add":null,"told":[]},"web":{"add":[{"q":"","time":"","secret":false,"mur":""}],"draft":"","tabs":2,"unhide":[],"mur":null},"shop":{"add":[{"tab":"buy","name":"","price":"","time":"","secret":false,"kind":""}],"stamp":[],"card":[],"unhide":[]},"food":{"add":[{"area":"","name":"","mark":"star","note":"","lock":"","open":""}],"heart":[]},"diary":{"add":null,"draft":""},"cam":{"add":null},"music":{"now":{"title":"","artist":""},"add":[{"list":"","title":"","artist":"","mur":""}],"newList":""},"album":{"wall":"","note":null,"newFolder":"","move":[]},"phone":{"calls":[{"name":"","type":"in","time":"","dur":"","mine":false}],"vm":{"add":[{"from":"","time":"","text":"","keep":false,"mine":false,"day":""}],"keep":[]}},"threads":{"post":{"text":"","note":"","tag":"","cap":"","like":0,"cm":[{"who":"","t":"","re":null}]},"reply":[]},"secret":{"op":null,"late":null,"seed":[],"slip":""},"line":{"chats":[{"to":"","msgs":[{"from":"him","t":"text","v":"","time":""}]}],"add":null,"dad":[]}}`;
+{"date":"","time":"","weather":[{"place":"","temp":"","extra":""},{"place":"","temp":"","extra":""}],"cal":{"add":[{"day":"","time":"","title":"","body":"","cat":"work"}]},"battery":{"phone":0,"buds":0,"charging":false},"quote":"","notes":[{"app":"web","from":"","text":"","when":"","mine":false}],"memo":{"add":[{"kind":"text","title":"","body":"","items":[],"pin":false,"time":"","mine":false}],"check":[],"archive":[]},"grains":{"add":null,"told":[]},"web":{"add":[{"q":"","time":"","secret":false,"mur":""}],"draft":"","tabs":2,"unhide":[],"mur":null},"shop":{"add":[{"tab":"buy","name":"","price":"","time":"","secret":false,"kind":""}],"stamp":[],"card":[],"unhide":[]},"food":{"add":[{"area":"","name":"","mark":"star","note":"","lock":"","open":""}],"heart":[]},"diary":{"add":null,"draft":""},"cam":{"add":null},"music":{"now":{"title":"","artist":""},"add":[{"list":"","title":"","artist":"","mur":""}],"newList":""},"album":{"wall":"","note":null,"newFolder":"","move":[]},"phone":{"calls":[{"name":"","type":"in","time":"","dur":"","mine":false}],"vm":{"add":[{"from":"","time":"","text":"","keep":false,"mine":false,"day":""}],"keep":[]}},"threads":{"post":{"text":"","note":"","tag":"","cap":"","like":0,"cm":[{"who":"","t":"","re":null}]},"reply":[]},"secret":{"op":null,"late":null,"seed":[],"slip":""},"line":{"chats":[{"to":"","msgs":[{"from":"him","t":"text","v":"","time":""}]}],"add":null,"dad":[]}}`;
     return { sys, prompt };
   }
 
@@ -2158,15 +2166,22 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
       }
       M.notes.push(n);
     });
-    // 太多就把最舊的拿掉（置頂最多 20 則、今天最多 12 則）
-    const pins = M.notes.filter((n) => n.pin), today = M.notes.filter((n) => !n.pin);
-    M.notes = [...pins.slice(-20), ...today.slice(-12)];
+    // 收藏：他挑的置頂收進去（最多 1 則）；收藏不會刪，只是不放在最上面
+    const toArch = (n) => { n.arch = true; n.archAt = ++M.aseq; };
+    if (!M.aseq) M.aseq = 0;
+    (Array.isArray(m.archive) ? m.archive : [m.archive]).slice(0, 1).forEach((id) => { const n = M.notes.find((x) => x.id === String(id || '') && x.pin && !x.arch); if (n) toArch(n); });
+    // 安全網：置頂超過 12 則他還沒收 → 最舊的移進收藏（移過去，不刪）
+    const key = (n) => `${n.day || ''} ${n.time || ''} ${String(+String(n.id).slice(1) || 0).padStart(6, '0')}`;
+    M.notes.filter((n) => n.pin && !n.arch).sort((a, b) => (key(a) < key(b) ? -1 : 1)).slice(0, -12).forEach(toArch);
+    // 太多就把最舊的拿掉（收藏最多 60 則、今天最多 12 則；置頂上面已經收到 12 則）
+    const pins = M.notes.filter((n) => n.pin && !n.arch), arch = M.notes.filter((n) => n.arch).sort((a, b) => a.archAt - b.archAt), today = M.notes.filter((n) => !n.pin);
+    M.notes = [...pins, ...arch.slice(-60), ...today.slice(-12)];
   }
 
   // 鎖定畫面的備忘錄通知：只從他備忘錄裡「真的有、還沒勾」的那幾則來（不讓 AI 另外寫，才不會對不起來）
   function memoNotice() {
     const s = S(), M = s.memo, L = s.lock;
-    const open = M.notes.filter((n) => n.kind === 'text' || (n.items || []).some((it) => !it.done));
+    const open = M.notes.filter((n) => !n.arch && (n.kind === 'text' || (n.items || []).some((it) => !it.done)));
     const n = open.filter((x) => x.fresh).pop() || open.filter((x) => x.kind === 'list').pop();
     M.notes.forEach((x) => { delete x.fresh; });
     if (!n) return;
