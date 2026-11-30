@@ -1,4 +1,4 @@
-// 安安的小手機 v0.17.3（備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.17.4（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -1240,7 +1240,7 @@
     const ord = (a, b) => (a.order || 0) - (b.order || 0);
     const pick = con.sort(ord).concat(hit.sort(ord).slice(0, 6));
     let out = '', n = 0;
-    for (const e of pick) { const t = `【${e.comment || '設定'}】\n${String(e.content).trim()}\n`; if (n + t.length > 9000) break; out += t; n += t.length; }
+    for (const e of pick) { const t = `【${e.comment || '設定'}】\n${String(e.content).trim()}\n`; if (n + t.length > 9000) continue; out += t; n += t.length; } // 放不下的那條跳過、繼續看下一條（以前會整個停掉，後面短的也讀不到）
     return out.trim();
   }
   async function lnPrompt(newIds) {
