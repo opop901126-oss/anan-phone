@@ -1,4 +1,4 @@
-// 安安的小手機 v0.20.0（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.20.1（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -137,6 +137,40 @@
   // 心聲小點：果果點開看過一次＝記住，小點變空心（第 52 窗；瀏覽器、音樂）
   const murSeen = (r, x, dot) => { if (!x || x.seen || !r.classList.contains('ap-open')) return; x.seen = true; save(); r.querySelector(dot)?.classList.add('ap-seen'); };
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // 顏文字變框框（v0.20.1）：小手機的字型（思源宋體）沒有「疊在字上的小記號」和泰文貓掌 ฅ → 手機找不到字就畫成 ☒
+  // 源頭做法（跟果安手帳歲月成書一樣）：畫面上出現這種字，就把「字＋小記號」包成 .ap-kao 交給 Noto Sans 一起畫；
+  // 字型跟 Google 只拿畫面上真的出現的那幾個字（text=），很小；原文、存檔都不改，輸入框不動
+  const KAO_RE = /[^\n][\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F]+|[\u0E00-\u0E7F\u1D00-\u1DBF]+/g;
+  const KAO_FAM = ['Noto+Sans', 'Noto+Sans+Thai+Looped', 'Noto+Sans+Symbols+2'];
+  const kaoSet = new Set(), kaoLinks = {};
+  let kaoT = 0;
+  function kaoFont(chars) {
+    let add = false; for (const ch of chars) if (!kaoSet.has(ch)) { kaoSet.add(ch); add = true; }
+    if (!add) return;
+    const txt = encodeURIComponent([...kaoSet].join(''));
+    KAO_FAM.forEach((f) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f + '&display=swap&text=' + txt; l.onload = () => { const o = kaoLinks[f]; if (o && o !== l) o.remove(); kaoLinks[f] = l; }; l.onerror = () => l.remove(); document.head.appendChild(l); });
+  }
+  function kaoWrap(el) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => { KAO_RE.lastIndex = 0; return KAO_RE.test(n.data) && !n.parentElement?.closest('.ap-kao,textarea,input,select,script,style,[contenteditable="true"]') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } });
+    const list = []; while (w.nextNode()) list.push(w.currentNode);
+    let chars = '';
+    for (const n of list) {
+      const t = n.data, frag = document.createDocumentFragment(); let last = 0;
+      KAO_RE.lastIndex = 0;
+      for (const m of t.matchAll(KAO_RE)) {
+        if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+        const sp = document.createElement('span'); sp.className = 'ap-kao'; sp.textContent = m[0]; frag.appendChild(sp);
+        chars += m[0]; last = m.index + m[0].length;
+      }
+      if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      n.replaceWith(frag);
+    }
+    if (chars) kaoFont(chars);
+  }
+  function kaoWatch(el) {
+    new MutationObserver(() => { if (kaoT) return; kaoT = requestAnimationFrame(() => { kaoT = 0; kaoWrap(el); }); }).observe(el, { childList: true, subtree: true, characterData: true });
+    kaoWrap(el);
+  }
   const CN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
   const cn = (n) => (n <= 10 ? CN[n] : n < 20 ? '十' + CN[n - 10] : CN[Math.floor(n / 10)] + '十' + CN[n % 10]);
 
@@ -205,6 +239,7 @@
         </div>
       </div>`;
     document.documentElement.appendChild(root); // 掛在最外層，不受酒館主題的版面影響
+    kaoWatch(root); // 顏文字不變框框（v0.20.1）
 
     root.querySelector('.ap-dim').addEventListener('click', close);
     root.querySelector('.ap-x').addEventListener('click', close);

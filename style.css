@@ -751,3 +751,6 @@
 .ap-settings .ap-foldb{padding:4px 0 10px 14px;border-bottom:1px solid rgba(128,128,128,.25);width:100%;flex:0 0 100%;box-sizing:border-box}
 .ap-settings .ap-foldb[hidden]{display:none}
 .ap-settings .ap-ln-tone{width:100%;flex:0 0 100%;box-sizing:border-box;resize:vertical}
+
+/* v0.20.1 顏文字：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 一起畫（字型由程式跟 Google 只拿出現的那幾個字） */
+#ap-root .ap-kao{font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans Symbols 2',system-ui,sans-serif;font-style:normal;font-weight:inherit;letter-spacing:0}
