@@ -1,8 +1,63 @@
-// 安安的小手機 v0.20.1（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.20.2（🛡️ 存檔守門員：要存的聊天突然少一大截〔例 1768 則 → 0 則〕先擋下來問她；自動更新的計數在聊天還沒讀完時不存檔；以下是 v0.20.1 的說明）（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
   const ctx = () => SillyTavern.getContext();
+
+  // 🛡️ 存檔守門員（v0.20.2，12/03）：12/03 16:32 主聊天（1768 則、13MB）讀到一半被重新載入，被某段「順手存檔」存成 0 則
+  // → 不管是誰（小手機、回憶錄、其他擴充、酒館自己）要存：要存的聊天突然比剛讀進來時小一大截（少一半以上、而且少了 20 則以上），先擋下來問她
+  // → 她按「取消」＝這次不存，伺服器上那份好好的不動（重新整理就回來）；按「確定」＝是她自己刪的，照存
+  (function saveGuard() {
+    if (window.__ananSaveGuard) return;
+    window.__ananSaveGuard = true;
+    const of = window.fetch.bind(window);
+    const known = new Map(); // 聊天檔名 → { size: 讀進來時多大（字數）, n: 幾則 }
+    const pathOf = (u) => { try { return new URL(typeof u === 'string' ? u : (u && u.url) || '', location.href).pathname; } catch (e) { return ''; } };
+    const cnt = (arr) => (Array.isArray(arr) ? Math.max(0, arr.length - 1) : 0); // 第一行是聊天的設定，不算訊息
+    const fileOf = (raw) => { const m = /"file_name":"((?:[^"\\]|\\.)*)"/.exec(raw); try { return m ? JSON.parse('"' + m[1] + '"') : ''; } catch (e) { return ''; } };
+    const BIG = 300000; // 30 萬字以上的聊天才守（小聊天自己刪改很正常）
+    async function remember(file, txt) { let n = 0; try { n = cnt(JSON.parse(txt)); } catch (e) { n = 0; } known.set(file, { size: txt.length, n }); }
+    window.fetch = async function (input, init) {
+      const p = pathOf(input);
+      const body = init && typeof init.body === 'string' ? init.body : null;
+      if (p === '/api/chats/get' && body) {
+        const res = await of(input, init);
+        try { const file = fileOf(body); if (res.ok && file) await remember(file, await res.clone().text()); } catch (e) { /* 記不住就算了，不影響酒館 */ }
+        return res;
+      }
+      if (p === '/api/chats/save' && body) {
+        let allow = true, n = null, file = '', k = null;
+        try {
+          file = fileOf(body);
+          k = file ? known.get(file) : null;
+          if (file && !k && body.length < BIG) { // 不知道原本多大、要存的又很小 → 先問伺服器原本那份多大（每個聊天只問一次）
+            try {
+              const b = JSON.parse(body);
+              const r = await of('/api/chats/get', { method: 'POST', headers: init.headers, body: JSON.stringify({ ch_name: b.ch_name, file_name: b.file_name, avatar_url: b.avatar_url }) });
+              if (r.ok) { await remember(file, await r.text()); k = known.get(file); }
+            } catch (e) { /* 問不到就照存 */ }
+          }
+          if (k && k.size >= BIG && body.length < k.size * 0.5) {
+            n = cnt(JSON.parse(body).chat);
+            const drop = k.n == null ? body.length < k.size * 0.3 : k.n - n >= 20; // 不知道原本幾則 → 只看大小（小到三成以下才問）
+            if (drop) {
+              allow = window.confirm(`🛡️ 小手機的存檔守門員\n\n「${file}」\n剛讀進來時${k.n == null ? '很大' : `有 ${k.n} 則`}，現在有東西要把它存成只剩 ${n} 則。\n\n妳剛剛有在大量刪訊息嗎？\n・沒有 → 按「取消」：這次不存，伺服器上原本那份不會被蓋掉，重新整理頁面就回來了\n・有，是我自己刪的 → 按「確定」`);
+            }
+          }
+        } catch (e) { allow = true; } // 守門員自己出錯 → 照原本的存，不擋酒館
+        if (!allow) {
+          try { window.toastr && window.toastr.warning('守門員擋下來了：原本的聊天沒有被蓋掉。請重新整理頁面 🛡️', '', { timeOut: 15000 }); } catch (e) {}
+          console.warn('[小手機守門員] 擋下一次存檔', file, k, n);
+          return new Response(JSON.stringify({ result: 'ok' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        const res = await of(input, init);
+        if (res.ok && file) known.set(file, { size: body.length, n: n != null ? n : (k ? k.n : null) });
+        return res;
+      }
+      return of(input, init);
+    };
+  })();
+
 
   // 細線圖示（統一 1.6 粗、圓角）
   const P = {
@@ -1975,11 +2030,12 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
   const bound = () => { const a = S().auto; return !a.bind || !a.chat || a.chat === chatId(); }; // 開關關著、或就是綁定的聊天室
   const isOwner = () => { const a = S().auto, ch = curChar(); return !!(a.owner && ch && ch.name === a.owner && bound()); };
   const msgCount = () => (ctx().chat || []).filter((m) => m && !m.is_system).length;
-  const saveMeta = () => { const c = ctx(); (c.saveMetadata || c.saveMetadataDebounced)?.call(c); };
+  const saveMeta = () => { const c = ctx(); if (!(c.chat || []).length) return; (c.saveMetadata || c.saveMetadataDebounced)?.call(c); }; // v0.20.2：聊天是空的（還沒讀完）絕對不存，不然會把空的蓋回去
   function lastAt() {
     const md = ctx().chatMetadata;
     if (!md) return null;
-    if (typeof md[MKEY] !== 'number' || md[MKEY] > msgCount()) { md[MKEY] = msgCount(); saveMeta(); } // 第一次進這個聊天：從現在開始數
+    const n = msgCount(); if (!n) return null; // v0.20.2：0 則＝聊天還沒讀完，先不數、不存
+    if (typeof md[MKEY] !== 'number' || md[MKEY] > n) { md[MKEY] = n; saveMeta(); } // 第一次進這個聊天：從現在開始數
     return md[MKEY];
   }
   const left = () => { const l = lastAt(); return l == null ? null : Math.max(0, S().auto.n - (msgCount() - l)); };
