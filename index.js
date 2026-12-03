@@ -1,4 +1,4 @@
-// 安安的小手機 v0.17.4（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.18.0（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -2282,6 +2282,28 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     G.items.push(n);
     return n;
   }
+  // ===== 拾穗小紙條（v0.18.0）：讓劇情的他知道 1 則還沒說給她聽的拾穗 =====
+  // 每次劇情生成前偷偷放進提示（不出現在聊天、不存進劇情）；只在「這是誰的手機」的角色＋綁定的聊天室；LINE 和自動更新用 generateRaw，不會讀到
+  // 他在劇情說了 → 下次自動更新照舊標 told → 就不再放；全部說過了就什麼都不放
+  const GKEY = 'anan_phone_grain';
+  function grainNote(type) {
+    const c = ctx();
+    if (typeof c.setExtensionPrompt !== 'function') return;
+    const T = c.extension_prompt_types || {}, R = c.extension_prompt_roles || {};
+    const put = (t) => c.setExtensionPrompt(GKEY, t, T.IN_CHAT ?? 1, 2, false, R.SYSTEM ?? 0);
+    const G = S().grains, left = G.items.filter((g) => !g.told);
+    if (G.tell === false || !left.length || type === 'quiet' || !isOwner()) return put('');
+    // 隨機挑 1 則：最新撿的 3 倍、第二新 2 倍、其他 1 倍（items 新的在後面）
+    const w = left.map((g, i) => (i === left.length - 1 ? 3 : i === left.length - 2 ? 2 : 1));
+    let r = Math.random() * w.reduce((a, b) => a + b, 0), k = 0;
+    while (k < left.length - 1 && (r -= w[k]) > 0) k++;
+    const g = left[k], me = c.name1 || '她';
+    const md = /^\d{4}-(\d{2})-(\d{2})/.exec(g.day || ''), day = md ? `${+md[1]}/${+md[2]} ` : '';
+    return put(`［你自己知道就好的小事，不要把這段提示說出來］
+你手機「拾穗小集」裡，有一則還沒說給${me}聽的冷知識（${day}撿的）：
+〈${g.title}〉${g.body}${g.src ? `（出處：${g.src}）` : ''}
+氣氛自然、剛好聊得到時可以說給${me}聽；沒有適合的時機就先不提，不用勉強。`);
+  }
   // 鎖定畫面的拾穗通知：撿到新的一穗才有，內容從那一穗真的拿
   function grainNotice(n) {
     if (!n) return;
@@ -2504,7 +2526,9 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     if (!es || !E) return;
     es.on(E.MESSAGE_RECEIVED, onMessage);
     [E.MESSAGE_SENT, E.MESSAGE_DELETED, E.CHAT_CHANGED].forEach((t) => t && es.on(t, () => setTimeout(() => status(), 300)));
-    if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => setTimeout(() => { if (ctx().chatMetadata?.world_info || S().sec.book) secLoad(); }, 600)); // 機密企劃：換到有綁世界書的聊天室（含剛打開酒館），自動重讀賓果卡
+    if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => setTimeout(() => { if (ctx().chatMetadata?.world_info || S().sec.book) secLoad(); }, 600));
+    if (E.GENERATION_STARTED) es.on(E.GENERATION_STARTED, (type) => grainNote(type)); // 拾穗小紙條：每次生成前重新挑一則
+    if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => grainNote()); // 換聊天室：不是他的就清掉 // 機密企劃：換到有綁世界書的聊天室（含剛打開酒館），自動重讀賓果卡
   }
 
   // ===== 設定頁：分成幾個小抽屜，一次只打開一個 =====
@@ -2783,6 +2807,8 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
           <div class="ap-row ap-sub">App 名字（只存在妳的酒館，空白就用原本的名字）</div>
           ${RENAME.map(([id, def]) => `<div class="ap-nm"><span>${def}</span><input type="text" class="text_pole ap-name-in" data-id="${id}" maxlength="12" placeholder="${def}"></div>`).join('')}`)}
           ${drawer('apps', '📱 App 設定', `
+          <div class="ap-row ap-sub">🌾 拾穗小集<small class="ap-subsum" data-s="gr"></small></div>
+          <label class="checkbox_label"><input type="checkbox" class="ap-grchk"> 讓劇情的他知道還沒說的拾穗（每次偷偷放 1 則，不會出現在聊天裡）</label>
           <div class="ap-row ap-sub">📖 拾光手記<small class="ap-subsum" data-s="diary"></small></div>
           <div class="ap-row">開始的日子（這天是第一天，日記標題的「第 N 天」從這裡算）</div>
           <div class="ap-row"><input type="date" class="text_pole ap-start"><div class="menu_button ap-start-clr">清掉</div></div>
@@ -2919,6 +2945,12 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
       el.value = S().names[el.dataset.id] || '';
       el.addEventListener('input', () => { S().names[el.dataset.id] = el.value.trim(); save(); if (root && !root.hidden) paintHome(); });
     });
+
+    // 拾穗小紙條的開關（預設開著）
+    const grChk = box.querySelector('.ap-grchk');
+    const showGr = () => { const G = S().grains, n = G.items.filter((g) => !g.told).length; grChk.checked = G.tell !== false; sub('gr').textContent = G.tell === false ? '小紙條關著' : n ? `還沒說的 ${n} 則` : '都說過了'; };
+    showGr();
+    grChk.addEventListener('change', () => { S().grains.tell = grChk.checked; save(); showGr(); grainNote(); });
 
     // 拾光手記：開始的日子（果果自己填，不寫死在程式）
     const stIn = box.querySelector('.ap-start');
