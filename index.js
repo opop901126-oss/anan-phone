@@ -1,4 +1,4 @@
-// 安安的小手機 v0.18.0（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.19.0（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -128,6 +128,7 @@
     if (!s.hdot) s.hdot = {}; // 主畫面 App 小點：有新東西的 App（點進去再出來就消失，第 50 窗）
     if (!s.line) s.line = { seq: 0, me: { name: '', av: '' }, him: { av: '' }, dad: { bday: '', gone: '' }, roster: [], stk: [], ours: { msgs: [], unread: 0 }, chats: {}, dadMsgs: [], peek: [] }; // LINE：名單＋貼圖（果果在設定填，名字只存在酒館）、你們的聊天室、別人的聊天室、爸（第 53 窗）
     if (!s.line.peek) s.line.peek = [];
+    if (!s.cloud) s.cloud = { on: true, key: '', last: 0, hash: '', size: 0, msg: '' }; // 雲端安安：門鎖密碼（只存在酒館設定，不進公開倉庫）、上次同步的時間、雜湊、大小（v0.19.0）
     if (s.line.wiSkip == null) s.line.wiSkip = '狀態欄、好感'; // LINE 不讀的世界書條目（標題有這些字就跳過）
     if (s.start == null) s.start = ''; // 開始的日子（拾光手記算第 N 天用；果果在設定裡自己填）
     return s;
@@ -1275,6 +1276,68 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
 {"msgs":[{"t":"text","v":"訊息"},{"t":"stk","v":"貼圖名字"}]}`;
     return { sys, prompt };
   }
+  // ===== ☁️ 雲端安安：把小信送上雲端（v0.19.0）=====
+  // 小信＝LINE 安安讀的同一份材料（角色卡、她的人設、LINE 口氣、世界書、貼圖名字、最近 50 則 LINE、兩個人的名字）
+  // 不送：劇情聊天、其他 App、拾穗。雲端那邊只放一份，新的蓋舊的；內容沒變就不重傳（比對雜湊）
+  const CLOUD_URL = 'https://itjgiqyxgbedkbmfwmfd.supabase.co/functions/v1/anan-cloud';
+  let cloudBusy = false, cloudShow = () => {};
+  async function cloudLetter() {
+    const c = ctx(), L = S().line, ch = curChar() || {}, him = ch.name || c.name2 || '他', her = c.name1 || '小果';
+    const M = L.ours.msgs.slice(-50);
+    const world = await lnWorld(M.slice(-8).map((m) => m.v).join('\n')); // 藍燈常駐全部＋最近 LINE 叫出來的關鍵字條目（跟 LINE 安安一樣的規則）
+    return {
+      v: 1, him, her,
+      card: [ch.description, ch.personality].filter(Boolean).join('\n').slice(0, 6000),
+      persona: String(c.powerUserSettings?.persona_description || '').slice(0, 2000),
+      tone: String(L.tone || '').trim().slice(0, 1500),
+      world,
+      stickers: L.stk.map((k) => k.name),
+      msgs: M.map((m) => ({ from: m.from === 'me' ? 'her' : 'him', t: m.t === 'stk' ? 'stk' : 'text', v: m.v, time: m.time })),
+    };
+  }
+  async function cloudHash(o) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(o)));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  async function cloudSync(manual) {
+    const C = S().cloud;
+    if (cloudBusy) return;
+    if (!manual && (!C.on || !C.key)) return;
+    if (!C.key) { C.msg = '先貼門鎖密碼'; cloudShow(); return; }
+    if (!isOwner()) { if (manual) { C.msg = '回到他的主聊天室再按一次（世界書綁在那裡）'; cloudShow(); } return; } // 不是他、或不是綁定的聊天室：小信會少東西，先不送
+    cloudBusy = true;
+    if (manual) { C.msg = '同步中…'; cloudShow(); }
+    try {
+      const letter = await cloudLetter(), hash = await cloudHash(letter), size = JSON.stringify(letter).length;
+      if (!manual && hash === C.hash) { cloudBusy = false; return; } // 內容沒變：不用重傳
+      const r = await fetch(CLOUD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-guoan-key': C.key }, body: JSON.stringify({ mode: 'sync', hash, letter }) });
+      if (r.status === 401) throw new Error('門鎖密碼不對 🔑');
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error ? '雲端說：' + String(j.error).slice(0, 40) : '雲端回 ' + r.status);
+      Object.assign(C, { hash, size, last: Date.now(), msg: j.same ? '內容沒變，不用重傳' : `✓ 已同步（約 ${size >= 10000 ? (size / 10000).toFixed(1) + ' 萬' : size + ' '}字）` });
+    } catch (e) {
+      console.warn('[anan_phone] 雲端同步失敗', e);
+      C.msg = /密碼|雲端說|雲端回/.test(String(e.message)) ? e.message : '沒連上雲端，等等再試';
+    }
+    cloudBusy = false; save(); cloudShow();
+  }
+  let cloudT = null;
+  const cloudSoon = (ms) => { clearTimeout(cloudT); cloudT = setTimeout(() => cloudSync(false), ms); }; // 打開酒館、換聊天室：等世界書、角色都準備好再送
+  function bindCloudSettings(box, sumEl) {
+    const q = (c) => box.querySelector(c), C = () => S().cloud;
+    const show = () => {
+      const c = C(), d = c.last ? new Date(c.last) : null;
+      q('.ap-cl-on').checked = c.on !== false;
+      q('.ap-cl-msg').textContent = c.msg || '';
+      sumEl.textContent = !c.key ? '還沒貼門鎖密碼' : c.on === false ? '自動同步關著' : d ? `上次同步 ${d.getMonth() + 1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}` : '還沒同步';
+    };
+    q('.ap-cl-key').value = C().key || '';
+    q('.ap-cl-key').addEventListener('change', (e) => { const c = C(); c.key = e.target.value.trim(); c.hash = ''; c.msg = c.key ? '' : '先貼門鎖密碼'; save(); show(); }); // 換密碼：下次一定重傳
+    q('.ap-cl-on').addEventListener('change', (e) => { C().on = e.target.checked; save(); show(); if (e.target.checked) cloudSync(false); });
+    q('.ap-cl-now').addEventListener('click', () => cloudSync(true));
+    cloudShow = show; show();
+  }
+
   function lnRhythm(M) { // 他最近三輪都回一樣多則 → 提醒換個節奏（AI 很容易一直挑中間值）
     const R = []; let n = 0;
     for (let i = M.length - 1; i >= 0 && R.length < 3; i--) { if (M[i].from === 'him') n++; else if (n) { R.push(n); n = 0; } }
@@ -1313,6 +1376,7 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
       if (lnPend()) lnArm(); else lnRoomRefresh(); // 他輸入中妳又傳了：膠囊再冒出來
       if (root && !root.hidden && !lnInOurs()) { const v = root.querySelector('.ap-view[data-app="line"]'); if (!v.hidden && !lnIn) keepScroll('line', paintLine); }
       lnSettingsShow();
+      cloudSync(false); // ☁️ 他回好了：把新的小信送上雲端（沒開、沒密碼、不是他的聊天室就安靜跳過）
     } catch (e) {
       console.warn('[anan_phone] LINE 回覆失敗', e);
       lnBusy = false;
@@ -2528,6 +2592,7 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     [E.MESSAGE_SENT, E.MESSAGE_DELETED, E.CHAT_CHANGED].forEach((t) => t && es.on(t, () => setTimeout(() => status(), 300)));
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => setTimeout(() => { if (ctx().chatMetadata?.world_info || S().sec.book) secLoad(); }, 600));
     if (E.GENERATION_STARTED) es.on(E.GENERATION_STARTED, (type) => grainNote(type)); // 拾穗小紙條：每次生成前重新挑一則
+    if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => cloudSoon(2500)); // ☁️ 打開酒館（會進到上次的聊天室）、換到他的聊天室：順手同步小信
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => grainNote()); // 換聊天室：不是他的就清掉 // 機密企劃：換到有綁世界書的聊天室（含剛打開酒館），自動重讀賓果卡
   }
 
@@ -2841,6 +2906,12 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
           <input type="text" class="text_pole ap-ln-skip" maxlength="200" placeholder="例：狀態欄、好感">
           <div class="ap-row"><div class="menu_button ap-ln-exp">匯出 LINE 紀錄</div><small class="ap-ln-expn"></small></div>
           <input type="file" accept="image/*" class="ap-ln-file" hidden>
+          <div class="ap-row ap-sub">☁️ 雲端安安<small class="ap-subsum" data-s="cloud"></small></div>
+          <div class="ap-row">門鎖密碼（Supabase 的 send_key；只存在妳的酒館，不會進公開倉庫）</div>
+          <input type="password" class="text_pole ap-cl-key" maxlength="200" autocomplete="off" placeholder="貼上門鎖密碼">
+          <label class="checkbox_label"><input type="checkbox" class="ap-cl-on"> 自動同步小信給雲端的他</label>
+          <div class="ap-row"><small>他 LINE 回好、打開酒館時會自己同步；內容沒變就不重傳。只同步 LINE 安安讀的那份，不含劇情和拾穗。</small></div>
+          <div class="ap-row"><div class="menu_button ap-cl-now">☁️ 現在同步</div><small class="ap-cl-msg"></small></div>
           <div class="ap-row ap-sub">🧵 Threads<small class="ap-subsum" data-s="th"></small></div>
           <div class="ap-row">他的帳號（不用打 @）</div>
           <input type="text" class="text_pole ap-th-him" maxlength="30" placeholder="例：demo.account">
@@ -2974,6 +3045,7 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
 
     // LINE：名字、頭像、名單、爸的日子、貼圖、匯出（名字和圖只存在酒館，第 53 窗）
     bindLineSettings(box, sub('line'));
+    bindCloudSettings(box, sub('cloud'));
 
     // Threads：兩個帳號（名字只存在酒館）
     const thHim = box.querySelector('.ap-th-him'), thMe = box.querySelector('.ap-th-mein'), thTag = box.querySelector('.ap-th-tagin');
