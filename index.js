@@ -1,4 +1,4 @@
-// 安安的小手機 v0.20.2（🛡️ 存檔守門員：要存的聊天突然少一大截〔例 1768 則 → 0 則〕先擋下來問她；自動更新的計數在聊天還沒讀完時不存檔；以下是 v0.20.1 的說明）（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.21.0（💾 雲端備份：每天第一次進到他的主聊天室，把主聊天和小手機資料壓縮後存進 Supabase 私人桶子，留 7 天，設定可下載；拾光手記：上次的草稿多半這次寫完；以下是 v0.20.2 的說明）（🛡️ 存檔守門員：要存的聊天突然少一大截〔例 1768 則 → 0 則〕先擋下來問她；自動更新的計數在聊天還沒讀完時不存檔；以下是 v0.20.1 的說明）（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -184,6 +184,7 @@
     if (!s.line) s.line = { seq: 0, me: { name: '', av: '' }, him: { av: '' }, dad: { bday: '', gone: '' }, roster: [], stk: [], ours: { msgs: [], unread: 0 }, chats: {}, dadMsgs: [], peek: [] }; // LINE：名單＋貼圖（果果在設定填，名字只存在酒館）、你們的聊天室、別人的聊天室、爸（第 53 窗）
     if (!s.line.peek) s.line.peek = [];
     if (!s.cloud) s.cloud = { on: true, key: '', last: 0, hash: '', size: 0, msg: '' }; // 雲端安安：門鎖密碼（只存在酒館設定，不進公開倉庫）、上次同步的時間、雜湊、大小（v0.19.0）
+    if (!s.bak) s.bak = { on: true, day: '', last: 0, n: 0, msg: '' }; // 💾 雲端備份：主聊天＋小手機資料每天一份，留 7 天（v0.21.0）
     if (s.line.wiSkip == null) s.line.wiSkip = '狀態欄、好感'; // LINE 不讀的世界書條目（標題有這些字就跳過）
     if (s.start == null) s.start = ''; // 開始的日子（拾光手記算第 N 天用；果果在設定裡自己填）
     return s;
@@ -1458,6 +1459,103 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
   let cloudInT = null;
   const cloudInSoon = (ms) => { clearTimeout(cloudInT); cloudInT = setTimeout(cloudInbox, ms); };
 
+  // ===== 💾 雲端備份（v0.21.0）=====
+  // 每天第一次在他的主聊天室：把主聊天（酒館匯出的 jsonl 格式）和小手機自己的資料壓縮後放進 Supabase 私人桶子，留最近 7 天
+  // 門鎖密碼不放進備份；聊天突然少一大截（還沒讀完）就不存，免得空的蓋掉好的
+  const BAK_URL = 'https://itjgiqyxgbedkbmfwmfd.supabase.co/functions/v1/anan-backup';
+  let bakBusy = false, bakShow = () => {};
+  const twDay = (t = Date.now()) => { const d = new Date(t + 8 * 3600e3); return `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`; };
+  async function gz(text) { const cs = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip')); return await new Response(cs).arrayBuffer(); }
+  async function ungz(buf) { const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')); return await new Response(ds).text(); }
+  async function bakCall(q, body) {
+    const r = await fetch(BAK_URL + '?' + new URLSearchParams(q), { method: 'POST', headers: { 'Content-Type': body ? 'application/gzip' : 'application/json', 'x-guoan-key': S().cloud.key }, body: body || '{}' });
+    if (r.status === 401) throw new Error('門鎖密碼不對 🔑');
+    return r;
+  }
+  function bakChatText() {
+    const c = ctx(), chat = (c.chat || []).filter(Boolean);
+    const head = { user_name: c.name1, character_name: c.name2, create_date: chat[0]?.send_date || '', chat_metadata: c.chatMetadata || {} };
+    return [head, ...chat].map((x) => JSON.stringify(x)).join('\n');
+  }
+  function bakPhoneText() {
+    const o = JSON.parse(JSON.stringify(S()));
+    if (o.cloud) o.cloud.key = ''; // 門鎖密碼不進備份
+    return JSON.stringify(o);
+  }
+  async function bakRun(manual) {
+    const B = S().bak, C = S().cloud;
+    if (bakBusy) return;
+    if (!manual && (B.on === false || !C.key || B.day === twDay())) return;
+    if (!C.key) { B.msg = '先在「☁️ 雲端安安」貼門鎖密碼'; bakShow(); return; }
+    if (!isOwner()) { if (manual) { B.msg = '回到他的主聊天室再按一次'; bakShow(); } return; }
+    const n = msgCount();
+    if (n < 10 || (B.n && n < B.n * 0.5)) { B.msg = `聊天看起來還沒讀完（${n} 則），先不備份`; bakShow(); return; } // 🛡️ 守門員：少一大截不存
+    bakBusy = true; B.msg = '備份中…'; bakShow();
+    try {
+      const day = twDay();
+      const chat = await gz(bakChatText());
+      let r = await bakCall({ mode: 'put', kind: 'chat', day }, chat);
+      let j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error ? '雲端說：' + String(j.error).slice(0, 40) : '雲端回 ' + r.status);
+      r = await bakCall({ mode: 'put', kind: 'phone', day }, await gz(bakPhoneText()));
+      j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error ? '雲端說：' + String(j.error).slice(0, 40) : '雲端回 ' + r.status);
+      Object.assign(B, { day, last: Date.now(), n, msg: `✓ 已備份 ${n} 則（壓縮後約 ${(chat.byteLength / 1048576).toFixed(1)} MB）` });
+    } catch (e) {
+      console.warn('[anan_phone] 雲端備份失敗', e);
+      B.msg = /密碼|雲端說|雲端回/.test(String(e.message)) ? e.message : '沒連上雲端，等等再試';
+    }
+    bakBusy = false; save(); bakShow();
+  }
+  let bakT = null;
+  const bakSoon = (ms) => { clearTimeout(bakT); bakT = setTimeout(() => bakRun(false), ms); }; // 等聊天讀完再備份
+  async function bakList() {
+    const r = await bakCall({ mode: 'list' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || '雲端回 ' + r.status);
+    return j.items || [];
+  }
+  async function bakGet(day, kind) {
+    const r = await bakCall({ mode: 'get', kind, day });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || '雲端回 ' + r.status); }
+    const text = await ungz(await r.arrayBuffer());
+    const who = (ctx().name2 || '他').replace(/[^\p{L}\p{N} _-]/gu, '');
+    const name = kind === 'chat' ? `${who} 主聊天 備份 ${day}.jsonl` : `小手機資料 備份 ${day}.json`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  function bindBakSettings(box, sumEl) {
+    const q = (c) => box.querySelector(c), B = () => S().bak;
+    const show = () => {
+      const b = B(), d = b.last ? new Date(b.last) : null;
+      q('.ap-bk-on').checked = b.on !== false;
+      q('.ap-bk-msg').textContent = b.msg || '';
+      sumEl.textContent = !S().cloud.key ? '還沒貼門鎖密碼' : b.on === false ? '自動備份關著' : d ? `上次備份 ${d.getMonth() + 1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}` : '還沒備份';
+    };
+    q('.ap-bk-on').addEventListener('change', (e) => { B().on = e.target.checked; save(); show(); if (e.target.checked) bakRun(false); });
+    q('.ap-bk-now').addEventListener('click', () => bakRun(true));
+    q('.ap-bk-ls').addEventListener('click', async () => {
+      const L = q('.ap-bk-list'); L.textContent = '讀取中…';
+      try {
+        const items = await bakList();
+        if (!items.length) { L.textContent = '雲端還沒有備份'; return; }
+        L.textContent = '';
+        items.forEach((it) => {
+          const row = document.createElement('div'); row.className = 'ap-row';
+          const t = document.createElement('span'); t.textContent = `${it.day.slice(5).replace('-', '/')}（${(it.size / 1048576).toFixed(1)} MB）`; row.appendChild(t);
+          [['chat', '主聊天'], ['phone', '小手機']].forEach(([k, lb]) => {
+            if (!it.kinds.includes(k)) return;
+            const b = document.createElement('div'); b.className = 'menu_button'; b.textContent = '⬇ ' + lb;
+            b.addEventListener('click', async () => { b.textContent = '下載中…'; try { await bakGet(it.day, k); b.textContent = '✓ ' + lb; } catch (e) { b.textContent = '失敗：' + String(e.message).slice(0, 20); } });
+            row.appendChild(b);
+          });
+          L.appendChild(row);
+        });
+      } catch (e) { L.textContent = '讀不到：' + String(e.message).slice(0, 40); }
+    });
+    bakShow = show; show();
+  }
+
   function bindCloudSettings(box, sumEl) {
     const q = (c) => box.querySelector(c), C = () => S().cloud;
     const show = () => {
@@ -2174,7 +2272,7 @@ ${JSON.stringify(now)}
    - 只寫劇情、角色設定或小抄裡出現過的店，或他生活裡自然會知道的店；不要重複 food 裡已經有的。${peekFood.length ? `\n   - ${me} 剛剛偷看了他上鎖的這幾間：「${peekFood.join('」「')}」。他會知道被看到了，要不要有反應由他決定。` : ''}
 11. diary：「拾光手記」，他的日記，只有他自己看。記的多半是一天裡很碎的小事，用他的口吻。不一定每次都寫，想寫才寫。
    - add：這次寫好的一篇，沒有就給 null。body 150 字內；time 像「23:40」。
-   - draft：他打到一半還沒寫完的一句，30 字內；下次可以寫完放進 add、重寫，或給空字串。
+   - draft：他打到一半還沒寫完的一句，30 字內；上次的草稿還在的話，這次多半把它寫完放進 add。
    - 不要重複 diary.recent 裡已經寫過的內容。
 12. cam：「相機」，他記下「想拍、但沒拍到的瞬間」（他的手機相機是認識 ${me} 之後才換上主畫面的，怕錯過想拍的瞬間）。只寫最近劇情裡真的出現過的畫面，不要自己編；用他的口吻。
    - add：這次記下的一則，最多 1 則，不一定每次都有，沒有就給 null。title 15 字內；body 30 字內，一句話：那時候想拍什麼、為什麼沒拍；time 是那個畫面發生的時間，像「15:20」。
@@ -2730,6 +2828,8 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => setTimeout(() => { if (ctx().chatMetadata?.world_info || S().sec.book) secLoad(); }, 600));
     if (E.GENERATION_STARTED) es.on(E.GENERATION_STARTED, (type) => grainNote(type)); // 拾穗小紙條：每次生成前重新挑一則
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => cloudSoon(2500)); // ☁️ 打開酒館（會進到上次的聊天室）、換到他的聊天室：順手同步小信
+    if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => bakSoon(9000)); // 💾 每天第一次進到他的主聊天室：等聊天讀完再備份
+    es.on(E.MESSAGE_RECEIVED, () => bakSoon(5000)); // 💾 酒館一直開著過了半夜：他回覆時也看一下今天備份了沒
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => grainNote()); // 換聊天室：不是他的就清掉 // 機密企劃：換到有綁世界書的聊天室（含剛打開酒館），自動重讀賓果卡
   }
 
@@ -3049,6 +3149,12 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
           <label class="checkbox_label"><input type="checkbox" class="ap-cl-on"> 自動同步小信給雲端的他</label>
           <div class="ap-row"><small>他 LINE 回好、打開酒館時會自己同步；內容沒變就不重傳。只同步 LINE 安安讀的那份，不含劇情和拾穗。</small></div>
           <div class="ap-row"><div class="menu_button ap-cl-now">☁️ 現在同步</div><small class="ap-cl-msg"></small></div>
+          <div class="ap-row ap-sub">💾 雲端備份<small class="ap-subsum" data-s="bak"></small></div>
+          <label class="checkbox_label"><input type="checkbox" class="ap-bk-on"> 每天自動備份主聊天＋小手機資料</label>
+          <div class="ap-row"><small>每天第一次進到他的主聊天室時存一份，放在 Supabase 私人桶子（用上面的門鎖密碼），留最近 7 天。門鎖密碼不會放進備份。</small></div>
+          <div class="ap-row"><div class="menu_button ap-bk-now">💾 現在備份</div><small class="ap-bk-msg"></small></div>
+          <div class="ap-row"><div class="menu_button ap-bk-ls">看雲端的備份</div></div>
+          <div class="ap-bk-list"></div>
           <div class="ap-row ap-sub">🧵 Threads<small class="ap-subsum" data-s="th"></small></div>
           <div class="ap-row">他的帳號（不用打 @）</div>
           <input type="text" class="text_pole ap-th-him" maxlength="30" placeholder="例：demo.account">
@@ -3183,6 +3289,7 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     // LINE：名字、頭像、名單、爸的日子、貼圖、匯出（名字和圖只存在酒館，第 53 窗）
     bindLineSettings(box, sub('line'));
     bindCloudSettings(box, sub('cloud'));
+    bindBakSettings(box, sub('bak'));
 
     // Threads：兩個帳號（名字只存在酒館）
     const thHim = box.querySelector('.ap-th-him'), thMe = box.querySelector('.ap-th-mein'), thTag = box.querySelector('.ap-th-tagin');
