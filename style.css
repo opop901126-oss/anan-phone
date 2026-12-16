@@ -754,3 +754,33 @@
 
 /* v0.20.1 顏文字：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 一起畫（字型由程式跟 Google 只拿出現的那幾個字） */
 #ap-root .ap-kao{font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans Symbols 2',system-ui,sans-serif;font-style:normal;font-weight:inherit;letter-spacing:0}
+
+/* 🆕 App 裡「這條是新的」（v0.22.0）：他這次新增或改過的那一條，左邊一條 App 色直線（照機密企劃 ap-sc-fresh）；果果滑到看過就淡掉 */
+.ap-view[data-app="memo"]{--nw:#8FC4AE}
+.ap-view[data-app="memo"] .ap-gr{--nw:#C8A97E}
+.ap-view[data-app="web"]{--nw:#C9B9D6}
+.ap-view[data-app="cal"]{--nw:#9DB4D3}
+.ap-view[data-app="shop"]{--nw:#DDA894}
+.ap-view[data-app="food"]{--nw:#E6B3BE}
+.ap-view[data-app="cam"]{--nw:#B9BDC2}
+.ap-view[data-app="phone"]{--nw:#E6D3B8}
+.ap-view[data-app="music"]{--nw:#A9636E}
+.ap-view[data-app="album"]{--nw:#BDBF8F}
+.ap-view[data-app="threads"]{--nw:#D9A35E}
+.ap-nw::after{content:'';position:absolute;left:-7px;top:7px;bottom:7px;width:2px;border-radius:1px;background:var(--nw,#8E8B84);pointer-events:none;transition:opacity .6s}
+.ap-nw.ap-nw-gone::after{opacity:0}
+.ap-gr.ap-nw::after{left:1px}
+.ap-th-post.ap-nw::after,.ap-al-ph.ap-nw::after{content:none}
+#ap-root .ap-th-post.ap-nw{box-shadow:inset 2px 0 0 var(--nw);transition:box-shadow .6s}
+#ap-root .ap-th-post.ap-nw.ap-nw-gone{box-shadow:inset 0 0 0 transparent}
+.ap-al-ph.ap-nw{box-shadow:-4px 0 0 -1px var(--nw);transition:box-shadow .6s}
+.ap-al-ph.ap-nw.ap-nw-gone{box-shadow:-4px 0 0 -1px transparent}
+/* 打開 App 自動滑到新的那條：沒有亮一下動畫的補上 */
+.ap-wr.ap-flash{--fl:rgba(126,106,146,.12)}
+.ap-mu-song.ap-flash{--fl:rgba(169,99,110,.12)}
+.ap-wr.ap-flash,.ap-mu-song.ap-flash{animation:ap-flash2 1.8s ease;border-radius:2px}
+#ap-root .ap-th-post.ap-flash{animation:ap-thflash 1.8s ease}
+@keyframes ap-thflash{0%,30%{background:#F6E6C8}100%{background:#FFFBF2}}
+.ap-al-ph.ap-flash{animation:ap-alflash 1.8s ease}
+@keyframes ap-alflash{0%,30%{filter:brightness(1.18)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.ap-wr.ap-flash,.ap-mu-song.ap-flash,#ap-root .ap-th-post.ap-flash,.ap-al-ph.ap-flash{animation:none}}

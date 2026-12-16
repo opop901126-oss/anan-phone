@@ -1,4 +1,4 @@
-// 安安的小手機 v0.21.0（💾 雲端備份：每天第一次進到他的主聊天室，把主聊天和小手機資料壓縮後存進 Supabase 私人桶子，留 7 天，設定可下載；拾光手記：上次的草稿多半這次寫完；以下是 v0.20.2 的說明）（🛡️ 存檔守門員：要存的聊天突然少一大截〔例 1768 則 → 0 則〕先擋下來問她；自動更新的計數在聊天還沒讀完時不存檔；以下是 v0.20.1 的說明）（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.22.0（🆕 App 裡「這條是新的」：他這次新增或改過的那一條左邊一條 App 色直線，打開 App 自動滑到第一條新的、閃一下，滑到看過就淡掉；🧵 Threads 每篇開頭和句型換一換，最近黏住的寫法會被點名；🔐 機密企劃驚喜揭曉＝蓋「完」，以前揭曉過的補上；以下是 v0.21.0 的說明）（💾 雲端備份：每天第一次進到他的主聊天室，把主聊天和小手機資料壓縮後存進 Supabase 私人桶子，留 7 天，設定可下載；拾光手記：上次的草稿多半這次寫完；以下是 v0.20.2 的說明）（🛡️ 存檔守門員：要存的聊天突然少一大截〔例 1768 則 → 0 則〕先擋下來問她；自動更新的計數在聊天還沒讀完時不存檔；以下是 v0.20.1 的說明）（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -180,6 +180,7 @@
     if (!s.alb) s.alb = { seq: 0, folders: [], photos: [], wall: '', wallDay: '', last: '' }; // 相簿：照片檔放在酒館伺服器（Railway 硬碟），這裡只記路徑、資料夾、說明、位置（第 49 窗）
     if (!s.th) s.th = { seq: 0, cseq: 0, rseq: 0, him: '', me: '', posts: [] }; // Threads：他的脆（新的在前面，留 100 篇；圖存 Railway，第 50 窗）
     if (!s.sec) s.sec = { pw: '', book: '', seq: 0, nseq: 0, peek: false, slip: '', items: [], bingo: {}, bk: null }; // 機密企劃：密碼、他寫的計畫、賓果準備筆記；賓果格子從世界書讀（bk＝上次讀到的，第 51 窗）
+    if (!s.sec.fix22) { s.sec.items.forEach((x) => { if (x.tab === 'sur' && !x.hid && !x.unused) x.done = true; }); s.sec.fix22 = true; } // v0.22.0：以前揭曉過的驚喜沒蓋「完」→ 補上（只做一次）
     if (!s.hdot) s.hdot = {}; // 主畫面 App 小點：有新東西的 App（點進去再出來就消失，第 50 窗）
     if (!s.line) s.line = { seq: 0, me: { name: '', av: '' }, him: { av: '' }, dad: { bday: '', gone: '' }, roster: [], stk: [], ours: { msgs: [], unread: 0 }, chats: {}, dadMsgs: [], peek: [] }; // LINE：名單＋貼圖（果果在設定填，名字只存在酒館）、你們的聊天室、別人的聊天室、爸（第 53 窗）
     if (!s.line.peek) s.line.peek = [];
@@ -572,11 +573,12 @@
     const hs = S(); if (hs.hdot[id]) { delete hs.hdot[id]; save(); root.querySelectorAll(`.ap-app[data-id="${id}"] .ap-hdot`).forEach((d) => d.remove()); } // 點進去，小點就消失
     if (v.dataset.app === 'memo') { tab = id === 'trivia' ? 'trivia' : 'memo'; mArchOpen = false; paintMemo(); } // 收藏每次打開都先收起來
     if (id === 'web') paintWeb();
-    if (id === 'cal') prepCal(focus); // 一打開選今天；從通知點進來就選那件事的那天
-    if (id === 'shop') prepShop(focus); // 從通知點進來：先切到那筆所在的分頁
+    const nf = !focus && nwFirst(id); // 🆕 不是從通知點進來：先看有沒有「這條是新的」，有就照它選日子／分頁
+    if (id === 'cal') prepCal(focus || nf); // 一打開選今天；從通知點進來（或有新的）就選那件事的那天
+    if (id === 'shop') prepShop(focus || nf); // 從通知點進來（或有新的）：先切到那筆所在的分頁
     if (id === 'food') paintFood();
     if (id === 'cam') paintCam();
-    if (id === 'music') paintMusic();
+    if (id === 'music') { S().mus.lists.forEach((l) => { if (l.songs.some((x) => nwHas('music', x.id))) musOpen.add(l.id); }); paintMusic(); } // 有新歌的歌單先打開
     if (id === 'album') { albOpen = focus && S().alb.photos.some((p) => p.id === focus) ? { id: focus } : null; paintAlbum(); focus = null; } // 從通知點進來：直接打開那張
     if (id === 'threads') { thIn = null; paintThreads(); }
     if (id === 'secret') { secPin = ''; secSeen(); paintSecret(); secDoor(); secLoad().then(() => { if (!root.hidden && !root.querySelector('.ap-view[data-app="secret"]').hidden) keepScroll('secret', paintSecret); }); } // 機密企劃：重新整理酒館前輸入一次密碼就好
@@ -593,14 +595,24 @@
     if (id === 'diary') { dyOpen = new Set(); const fx = focus && S().diary.items.find((x) => x.id === focus); if (fx) dyOpen.add(nightDay(fx.day, fx.time)); paintDiary(); diaryLock(focus); root.querySelector('.ap-screen').classList.add('ap-lite'); return; } // 拾光手記：每次都先臉部解鎖
 
     if (v.dataset.app === 'memo' && tab === 'memo') replayChecks();
-    focusIn(v, focus);
+    if (!focusIn(v, focus)) nwGo(v); // 從通知點進來照舊；不然滑到第一條新的、閃一下
+    nwWatch(v.dataset.app);
     root.querySelector('.ap-screen').classList.add('ap-lite'); // 紙色 App：上面的字和橫線變深色
   }
   // 從通知點進來：那則展開、捲到中間、亮一下
   function focusIn(v, focus) {
     const f = focus && v.querySelector(`.ap-vs [data-id="${focus}"]`);
-    if (!f) return;
+    if (!f) return false;
     if (!f.classList.contains('ap-hid') && !f.classList.contains('ap-tl')) f.classList.add('ap-open');
+    flashTo(v, f);
+    return true;
+  }
+  // 🆕 打開 App：滑到第一條新的、閃一下（跟從通知點進來一樣，但不自動展開）
+  function nwGo(v) {
+    const f = v.querySelector('.ap-vs .ap-nw:not(.ap-nw-gone)');
+    if (f) flashTo(v, f);
+  }
+  function flashTo(v, f) {
     // 只捲 App 自己的紙，不用 scrollIntoView（它會連整支手機一起捲，桌布往下挪過時整個畫面會往上跑）
     const vs = v.querySelector('.ap-vs');
     let top = 0; for (let el = f; el && el !== vs; el = el.offsetParent) top += el.offsetTop; // 收據、卡片裡的那一行也算得準
@@ -610,6 +622,7 @@
   }
   function closeApp() {
     if (!root) return;
+    Object.keys(nwObs).forEach((k) => { nwObs[k]?.disconnect(); nwObs[k] = null; });
     root.querySelectorAll('.ap-view').forEach((v) => { v.hidden = true; });
     root.querySelector('.ap-screen').classList.remove('ap-lite');
   }
@@ -637,10 +650,10 @@
     const when = n.pin ? slash(n.day) : (n.time || '');
     const hd = `<div class="ap-mh"><span class="ap-mt">${esc(n.title)}</span><span class="ap-mw">${esc(when)}</span></div>`;
     if (n.kind === 'list') {
-      return `<div class="ap-mn" data-id="${n.id}">${hd}${(n.items || []).map((it, i) =>
+      return `<div class="ap-mn${nwc('memo', n.id)}" data-id="${n.id}">${hd}${(n.items || []).map((it, i) =>
         `<div class="ap-mi${it.done && !replay(it) ? ' ap-on' : ''}"${replay(it) ? ' data-replay' : ''} data-i="${i}" role="checkbox" aria-checked="${!!it.done}">${CIRC}<span class="ap-mx">${esc(it.t)}${STRIKE}</span></div>`).join('')}</div>`;
     }
-    return `<div class="ap-mn ap-mtext" data-id="${n.id}">${hd}<div class="ap-mb">${esc(n.body)}</div></div>`;
+    return `<div class="ap-mn ap-mtext${nwc('memo', n.id)}" data-id="${n.id}">${hd}<div class="ap-mb">${esc(n.body)}</div></div>`;
   }
   function paintMemo() {
     const M = S().memo;
@@ -664,6 +677,7 @@
       <div class="ap-mtitle"><span class="ap-mdot"></span>備忘錄</div>
       ${tabs}${sec('置頂', pins)}${sec('今天', today)}${archSec}
       ${M.notes.length ? '' : '<div class="ap-mempty">還沒有記下什麼。</div>'}`;
+    nwWatch('memo');
   }
   function showTab(t) {
     tab = t === 'trivia' ? 'trivia' : 'memo';
@@ -682,7 +696,7 @@
     const row = (x) => {
       const hid = x.secret && !x.seen, open = x.secret && x.seen;
       // mur：他寫在這筆上的一句心聲（字尾淡紫小點；點了在下面展開）
-      return `<div class="ap-wr${hid ? ' ap-hid' : ''}${open ? ' ap-peeked' : ''}" data-id="${x.id}"><span class="ap-wi">${ic(hid ? 'lockon' : open ? 'lockoff' : 'clock', 15)}</span><span class="ap-wq">${esc(x.q)}</span>${x.mur ? `<span class="ap-wm${x.seen ? ' ap-seen' : ''}"></span>` : ''}<span class="ap-mw">${esc(x.time)}</span>${x.mur ? `<div class="ap-wmur">${esc(x.mur)}</div>` : ''}</div>`;
+      return `<div class="ap-wr${hid ? ' ap-hid' : ''}${open ? ' ap-peeked' : ''}${nwc('web', x.id)}" data-id="${x.id}"><span class="ap-wi">${ic(hid ? 'lockon' : open ? 'lockoff' : 'clock', 15)}</span><span class="ap-wq">${esc(x.q)}</span>${x.mur ? `<span class="ap-wm${x.seen ? ' ap-seen' : ''}"></span>` : ''}<span class="ap-mw">${esc(x.time)}</span>${x.mur ? `<div class="ap-wmur">${esc(x.mur)}</div>` : ''}</div>`;
     };
     root.querySelector('.ap-view[data-app="web"] .ap-vs').innerHTML = `
       <div class="ap-meta">WEB · 搜尋紀錄</div>
@@ -690,6 +704,7 @@
       <div class="ap-wbar"><div class="ap-wsearch">${ic('search', 15)}<span${W.draft ? ' class="ap-wdraft"' : ''}>${esc(W.draft || '搜尋或輸入網址')}</span></div><span class="ap-wtabs" aria-label="分頁">${Math.max(1, Math.min(9, +W.tabs || 1))}</span></div>
       ${days.map((g) => `<div class="ap-msec">${g.day === nowDay() ? '今天' : slash(g.day) || '更早'}</div>${g.items.map(row).join('')}`).join('')}
       ${list.length ? '' : '<div class="ap-mempty">還沒有搜尋紀錄。</div>'}`;
+    nwWatch('web');
   }
   // 果果點開藏起來的那筆：解鎖、記下來，下次更新時告訴他
   function peekWeb(el) {
@@ -751,7 +766,7 @@
     paintCal();
   }
   function kRow(x, n, withDate) {
-    return `<div class="ap-kr${kPast(x, n) ? ' ap-kpast' : ''}${x.body ? ' ap-khas' : ''}" data-id="${x.id}">`
+    return `<div class="ap-kr${kPast(x, n) ? ' ap-kpast' : ''}${x.body ? ' ap-khas' : ''}${nwc('cal', x.id)}" data-id="${x.id}">`
       + `<div class="ap-kh"><span class="ap-kc ap-k-${x.cat}"></span><span class="ap-kt">${esc(x.title)}</span><span class="ap-mw">${esc(withDate ? slash(x.day) : (x.time || '整天'))}</span></div>`
       + `${x.body ? `<div class="ap-kb">${esc(x.body)}</div>` : ''}</div>`;
   }
@@ -792,6 +807,7 @@
       <div class="ap-meta">CALENDAR · ${m0.getMonth() + 1}月</div>
       <div class="ap-mtitle"><span class="ap-mdot ap-kdot"></span>行事曆</div>
       ${tabs}${body}`;
+    nwWatch('cal');
   }
 
   // ===== 第二批共用 =====
@@ -832,14 +848,14 @@
       // 小果：一張小卡（照 46 草圖：上面「小果的尺寸」，左邊項目、右邊內容）；他更新時是改那一格或多一格
       body = H.card.length ? `<div class="ap-sh-card"><span class="ap-sh-cdot"></span><div class="ap-sh-ctitle">小果的尺寸</div>${H.card.map((c) => {
         const hid = c.lock && !c.seen;
-        return `<div class="ap-sh-crow${hid ? ' ap-hid' : ''}" data-id="${c.id}"><span class="ap-sh-ck">${esc(c.k)}</span>`
+        return `<div class="ap-sh-crow${hid ? ' ap-hid' : ''}${nwc('shop', c.id)}" data-id="${c.id}"><span class="ap-sh-ck">${esc(c.k)}</span>`
           + `<span class="ap-sh-cv">${c.lock ? lk(hid) : ''}${hid ? '<span class="ap-sh-bl"></span>' : `<span class="ap-sh-ct">${esc(c.v)}</span>`}</span></div>`;
       }).join('')}</div>` : '<div class="ap-mempty">還沒有寫下什麼。</div>';
     } else if (shopTab === 'bill') {
       // 家計：跟購物一樣一天一張收據（上面「— 10/31 —」），右邊只放價錢；處理好的在名字後面蓋「買」或「繳」、字變淡＋淡淡的劃線
       const list = H.items.filter((x) => x.tab === 'bill' && shopShow(x, n));
       const days = [...new Set(list.map((x) => x.day))].sort().reverse();
-      const row = (x) => `<div class="ap-sh-row${x.stamp ? ' ap-done' : ''}" data-id="${x.id}">`
+      const row = (x) => `<div class="ap-sh-row${x.stamp ? ' ap-done' : ''}${nwc('shop', x.id)}" data-id="${x.id}">`
         + `<span class="ap-sh-nm">${esc(x.name)}</span>${x.stamp ? `<span class="ap-sh-stamp">${esc(x.stamp)}</span>` : ''}<span class="ap-sh-pr">${esc(x.price || '')}</span></div>`;
       body = days.map((d) => `<div class="ap-sh-rc"><div class="ap-sh-rd">— ${slash(d)} —</div>${list.filter((x) => x.day === d).map(row).join('')}</div>`).join('')
         || '<div class="ap-mempty">家計清單是空的。</div>';
@@ -849,7 +865,7 @@
       const days = [...new Set(list.map((x) => x.day))].sort().reverse();
       const row = (x) => {
         const hid = x.secret && !x.seen;
-        return `<div class="ap-sh-row${hid ? ' ap-hid' : ''}" data-id="${x.id}">${x.secret ? lk(hid) : ''}`
+        return `<div class="ap-sh-row${hid ? ' ap-hid' : ''}${nwc('shop', x.id)}" data-id="${x.id}">${x.secret ? lk(hid) : ''}`
           + `${hid ? '<span class="ap-sh-bl"></span>' : `<span class="ap-sh-nm">${esc(x.name)}</span>`}<span class="ap-sh-pr">${x.price ? `<b>${esc(x.price)}</b>` : ''}${esc(x.time || '')}</span></div>`;
       };
       body = days.map((d) => `<div class="ap-sh-rc"><div class="ap-sh-rd">— ${slash(d)} —</div>${list.filter((x) => x.day === d).map(row).join('')}</div>`).join('')
@@ -859,6 +875,7 @@
       <div class="ap-meta">SHOP · 購物紀錄</div>
       <div class="ap-mtitle"><span class="ap-mdot ap-sh-dot"></span>日常物事</div>
       ${tabs}${body}`;
+    nwWatch('shop');
   }
 
   // ===== 果果的餵食指南（第 46 窗定案：一區一張摺頁地圖卡；莓果粉是它的記號）=====
@@ -871,7 +888,7 @@
       const tl = fdLate(x, n), hid = x.lock === 'tap' && !x.seen, shut = tl || hid; // 解開之後就跟一般的一樣
       const mark = shut ? `<span class="ap-fd-lk">${ic('lockon', 15)}</span>` : `<span class="ap-fd-mk">${x.mark === 'heart' ? HEART : STAR}</span>`;
       const name = shut ? '<span class="ap-fd-bl"></span>' : `<span class="ap-fd-nm">${esc(x.name)}</span>`;
-      return `<div class="ap-fd-row${tl ? ' ap-tl' : ''}${hid ? ' ap-hid' : ''}${x.note && !shut ? ' ap-has' : ''}" data-id="${x.id}">`
+      return `<div class="ap-fd-row${tl ? ' ap-tl' : ''}${hid ? ' ap-hid' : ''}${x.note && !shut ? ' ap-has' : ''}${nwc('food', x.id)}" data-id="${x.id}">`
         + `<div class="ap-fd-h">${mark}${name}${tl ? `<span class="ap-fd-when">${slash(x.open)} 打開</span>` : ''}</div>${x.note && !shut ? `<div class="ap-fd-note">${esc(x.note)}</div>` : ''}</div>`;
     };
     const pin = `<svg class="ap-fd-pin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#A9677A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>`; // App 裡面：地圖標記（46 草圖那顆）；通知用主畫面那種圖釘
@@ -880,6 +897,7 @@
       <div class="ap-mtitle"><span class="ap-mdot ap-fd-dot"></span>${esc(nm({ id: 'food', n: '餵食指南' }, s))}</div>
       ${areas.map((g) => `<div class="ap-fd-card"><div class="ap-fd-hd">${pin}<span class="ap-fd-area">${esc(g.area)}</span><span class="ap-fd-cnt">${g.items.length} 間</span></div><div class="ap-fd-list">${g.items.map(row).join('')}</div></div>`).join('')
         || '<div class="ap-mempty">還沒有標上任何一間。</div>'}`;
+    nwWatch('food');
   }
 
   // ===== 拾光手記（第 46 窗定案：象牙白紙＋左邊深藍書脊；每次打開先臉部解鎖）=====
@@ -1012,9 +1030,10 @@
       <div class="ap-mtitle"><span class="ap-mdot ap-cm-dot"></span>相機</div>
       ${camVf()}
       <div class="ap-cm-sec">沒拍到的瞬間</div>
-      ${list.map((x) => `<div class="ap-cm-row" data-id="${x.id}"><div class="ap-cm-h"><span class="ap-cm-t">${esc(x.title)}</span><span class="ap-mw">${esc(x.time)}</span></div>`
+      ${list.map((x) => `<div class="ap-cm-row${nwc('cam', x.id)}" data-id="${x.id}"><div class="ap-cm-h"><span class="ap-cm-t">${esc(x.title)}</span><span class="ap-mw">${esc(x.time)}</span></div>`
         + `<div class="ap-cm-b">${esc(x.body)}</div></div>`).join('')}
       ${list.length ? '' : '<div class="ap-cm-empty">今天還沒有記下的瞬間。</div>'}`;
+    nwWatch('cam');
   }
 
   // 取景框：放他最近在相簿挑的那張（用那張自己的取景框位置）；有照片時四個角改米白（第 49 窗）
@@ -1060,8 +1079,9 @@
       <div class="ap-mtitle"><span class="ap-mdot ap-al-dot"></span>${title}</div>
       ${A.folders.map((f) => { const ps = A.photos.filter((p) => p.folder === f);
         return `<div class="ap-al-card"><div class="ap-al-hd">${FOLD}<span class="ap-al-fn">${esc(f)}</span><span class="ap-al-cnt">${ps.length} 張</span></div><div class="ap-al-grid">`
-          + ps.map((p) => `<button type="button" class="ap-al-ph" data-id="${p.id}" style="background-image:url(&quot;${esc(albSrc(p))}&quot;)" aria-label="照片">${A.wall === p.id ? ALOCK : ''}${p.note ? '<span class="ap-al-md"></span>' : ''}</button>`).join('')
+          + ps.map((p) => `<button type="button" class="ap-al-ph${nwc('album', p.id)}" data-id="${p.id}" style="background-image:url(&quot;${esc(albSrc(p))}&quot;)" aria-label="照片">${A.wall === p.id ? ALOCK : ''}${p.note ? '<span class="ap-al-md"></span>' : ''}</button>`).join('')
           + '</div></div>'; }).join('') || '<div class="ap-mempty">到酒館設定「📷 相簿」放照片。</div>'}`;
+    nwWatch('album');
   }
   // 同一夾裡換上一張／下一張；到頭了照片卡輕輕晃一下
   function albStep(d) {
@@ -1092,7 +1112,7 @@
       : '<div class="ap-mu-empty">沒有在播放</div>';
     const lists = M.lists.map((l) => `<div class="ap-mu-pl${musOpen.has(l.id) ? ' ap-open' : ''}"><div class="ap-mu-ph" data-id="${l.id}"${l.fixed ? '' : ' data-own="1"'}>`
       + `<span class="ap-mu-ic">${ic('music', 14)}</span><span class="ap-mu-pn">${esc(l.name)}</span><span class="ap-mw">${l.songs.length} 首</span><span class="ap-mu-ch"></span></div>`
-      + `<div class="ap-mu-songs">${l.songs.length ? l.songs.map((x, i) => `<div class="ap-mu-song" data-id="${x.id}"><div class="ap-mu-sh"><span class="ap-mu-no">${String(i + 1).padStart(2, '0')}</span>`
+      + `<div class="ap-mu-songs">${l.songs.length ? l.songs.map((x, i) => `<div class="ap-mu-song${nwc('music', x.id)}" data-id="${x.id}"><div class="ap-mu-sh"><span class="ap-mu-no">${String(i + 1).padStart(2, '0')}</span>`
         + `<span class="ap-mu-st">${esc(x.t)}</span><span class="ap-mu-sa">${esc(x.a)}</span>${x.mur ? `<span class="ap-mu-dot${x.seen ? ' ap-seen' : ''}"></span>` : ''}</div>`
         + `${x.mur ? `<div class="ap-mu-mur">${esc(x.mur)}</div>` : ''}</div>`).join('') : '<div class="ap-mu-none">還沒有歌。</div>'}</div></div>`).join('');
     root.querySelector('.ap-view[data-app="music"] .ap-vs').innerHTML = `
@@ -1100,6 +1120,7 @@
       <div class="ap-mtitle"><span class="ap-mdot ap-mu-mdot"></span>音樂</div>
       <div class="ap-msec">正在播放</div>${now}
       <div class="ap-msec">歌單</div>${lists || '<div class="ap-mu-empty">到酒館設定「🎵 音樂」填他的歌單。</div>'}`;
+    nwWatch('music');
   }
 
   // ===== 電話（第 48 窗果果確認的草圖：霧藍紙、「通話｜最愛」兩個分頁；米杏是它的記號）=====
@@ -1120,11 +1141,11 @@
       const calls = T.calls.slice().sort(byNew), vm = T.vm.slice().sort(byNew);
       body = `<div class="ap-tel-sec">今天</div>`
         + (calls.length ? calls.map((x) => { const [k, w] = TEL_T[x.type] || TEL_T.in;
-          return `<div class="ap-tel-call${x.type === 'miss' ? ' ap-tel-miss' : ''}" data-id="${x.id}"><span class="ap-tel-ti">${ic(k, 15)}</span>`
+          return `<div class="ap-tel-call${x.type === 'miss' ? ' ap-tel-miss' : ''}${nwc('phone', x.id)}" data-id="${x.id}"><span class="ap-tel-ti">${ic(k, 15)}</span>`
             + `<div class="ap-tel-mid"><div class="ap-tel-n">${esc(x.name)}</div><div class="ap-tel-sub">${w}${x.type !== 'miss' && x.dur ? '・' + esc(x.dur) : ''}</div></div><span class="ap-mw">${esc(x.time)}</span></div>`; }).join('')
           : '<div class="ap-tel-empty">今天還沒有通話。</div>')
         + `<div class="ap-tel-sec">語音信箱</div>`
-        + (vm.length ? vm.map((x) => `<div class="ap-tel-vm" data-id="${x.id}"><div class="ap-tel-vh"><span class="ap-tel-mk">${x.keep ? ic('mark', 13) : ''}</span>`
+        + (vm.length ? vm.map((x) => `<div class="ap-tel-vm${nwc('phone', x.id)}" data-id="${x.id}"><div class="ap-tel-vh"><span class="ap-tel-mk">${x.keep ? ic('mark', 13) : ''}</span>`
           + `<span class="ap-tel-n">${esc(x.from)}</span><span class="ap-mw">${esc(x.day && x.day !== T.day ? slash(x.day) : x.time)}</span></div><div class="ap-tel-b">${esc(x.text)}</div></div>`).join('')
           : '<div class="ap-tel-empty">沒有語音留言。</div>');
     }
@@ -1132,6 +1153,7 @@
       <div class="ap-meta">PHONE · ${headDate()}</div>
       <div class="ap-mtitle"><span class="ap-mdot ap-tel-dot"></span>電話</div>
       ${tabs}${body}`;
+    nwWatch('phone');
   }
 
   // ===== LINE 畫面（第 53 窗草圖；霧藍紙那一家）=====
@@ -1715,7 +1737,7 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
     const ph = p.img
       ? `<div class="ap-th-ph" style="background-image:url(&quot;${esc(albSrc({ path: p.img }))}&quot;)"></div>`
       : `<div class="ap-th-ph0"><span><b>照片說明</b>${esc(p.cap || '（他沒寫）')}</span></div>`;
-    return `<div class="ap-th-post" data-id="${p.id}">
+    return `<div class="ap-th-post${nwc('threads', p.id)}" data-id="${p.id}">
       <div class="ap-th-hd">${thAv(T)}<span class="ap-th-acc">${esc(thName(T.him) || '他')}</span>${(p.tag || T.tag) ? `<span class="ap-th-gt">›</span><span class="ap-th-tag">${esc(p.tag || T.tag)}</span>` : ''}<span class="ap-th-time">${esc(thWhen(p))}</span></div>
       <div class="ap-th-tx">${esc(p.text)}</div>${p.note ? `<div class="ap-th-note">[註解 ${esc(p.note)}]</div>` : ''}
       ${ph}
@@ -1728,6 +1750,7 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
     v.innerHTML = `<div class="ap-meta">THREADS · ${esc(slash(nowDay()))}</div><div class="ap-mtitle">${adot('threads')}Threads</div>`
       + (T.posts.length ? T.posts.map((p) => thPost(p, T)).join('') : '<div class="ap-th-empty">他還沒有發文</div>');
     const inp = v.querySelector('.ap-th-in input'); if (inp) inp.focus({ preventScroll: true });
+    nwWatch('threads');
   }
   // 愛心：放大回彈＋一圈小粒子（只有愛心有動畫）
   function thBurst(btn) {
@@ -1961,14 +1984,14 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
     } else if (act === 'done') {
       const x = C.items.find((it) => it.id === op.id); if (x && !x.hid && !x.done) { x.done = true; C.nseq++; nf.items[x.id] = 'card'; }
     } else if (act === 'reveal') {
-      const x = C.items.find((it) => it.id === op.id && it.hid); if (x) { x.hid = false; C.nseq++; nf.items[x.id] = 'card'; }
+      const x = C.items.find((it) => it.id === op.id && it.hid); if (x) { x.hid = false; x.done = true; C.nseq++; nf.items[x.id] = 'card'; } // 揭曉＝這個驚喜完成了（蓋「完」）
     }
   }
 
   // ===== 拾穗小集（第 44 窗果果確認的草圖）=====
   // 一穗：№編號、標題、說給果寶聽過的鵝黃小點、分類小印記；點了原地展開全文和出處
   function grainRow(g) {
-    return `<div class="ap-gr" data-id="${g.id}">
+    return `<div class="ap-gr${nwc('trivia', g.id)}" data-id="${g.id}">
       <div class="ap-gh"><span class="ap-gno">№${g.no}</span><span class="ap-gt">${esc(g.title)}</span>${g.told ? ME : ''}${g.cat ? `<span class="ap-gtag">${esc(g.cat)}</span>` : ''}</div>
       <div class="ap-gb">${esc(g.body)}</div>
       <div class="ap-gs">${g.src ? '— ' + esc(g.src) + ' · ' : '— '}${slash(g.day)}</div></div>`;
@@ -2197,6 +2220,13 @@ ${M.map(fmt).join('\n') || '（還沒有訊息）'}
     const albNow = A.photos.length ? { folders: A.folders, wall: A.wall, wallChangedToday: A.wallDay === albDay, photos: A.photos.map((p) => ({ id: p.id, folder: p.folder, desc: p.desc, note: p.note || undefined })) } : null;
     const TH = s.th, thToday = TH.posts.filter((p) => p.day && p.day === nowDay()).length;
     const thWhoP = (c) => (c.mine ? me : c.self ? '我' : c.who);
+    // 句型黏住（v0.22.0）：最近幾篇多半用同一種開頭／句型 → 點名「最近都這樣寫，這次不要」（跟雲端安安顏文字 kaoUsed 同一招）
+    const thRec = TH.posts.slice(0, 5).map((p) => String(p.text || '').trim()), thHalf = thRec.length >= 3 ? Math.ceil(thRec.length / 2) : 99;
+    const thFirst = (t) => t.split(/[。！？!?\n]/)[0] || '';
+    const thHabit = [
+      thRec.filter((t) => /^\d{1,2}\s*[:：]\s*\d{2}/.test(t)).length >= thHalf ? '開頭都是時間（像「HH:MM 的…」）' : '',
+      thRec.filter((t) => /^.{1,20}與.{1,20}$/.test(thFirst(t))).length >= thHalf ? '第一句都是「A與B」的對句' : '',
+    ].filter(Boolean);
     const thNow = { today: thToday, recent: TH.posts.slice(0, 5).map((p) => ({ id: p.id, day: p.day, time: p.time, text: p.text, cap: p.cap, hasPhoto: !!p.img, like: p.like, cm: p.cm.map((c) => ({ id: c.id, who: thWhoP(c), t: c.t, re: c.re || undefined })) })) };
     const thLikes = TH.posts.filter((p) => p.liked && !p.likeSeen).map((p) => p.text.slice(0, 20));
     const thMine = TH.posts.flatMap((p) => p.cm.filter((c) => c.mine && !c.seen).map((c) => `${p.id} 的 ${c.id}「${c.t}」`));
@@ -2295,7 +2325,7 @@ ${albNow ? `15. album：「相簿」，存著 ${me} 傳給他的照片。你看�
 ` : ''}16. threads：他的 Threads（脆）。想發的時候就發，每篇都像只有 ${me} 看得懂的暗號；生活紀錄，文字簡短、留白，不直接宣告感情。吵架、或 ${me} 真的需要他專心陪著的時候，他會先放下手機。
    - post：這次發的一篇，最多 1 篇，不一定每次都有，沒有就給 null。${thToday >= 3 ? '今天已經發了 3 篇，這次 post 給 null。' : `今天已經發了 ${thToday} 篇（故事裡一天最多 3 篇）。`}text 80 字內；note 是文末註解（只寫註解裡的字，不用寫「註解」和括號），25 字內；cap 是這篇配的照片，用文字寫畫面（40 字內）；tag 平常留空（會用固定的標籤${TH.tag ? `「${TH.tag}」` : ''}），想寫特別的標籤才寫，10 字內；like 是愛心數（整數，像真的貼文）；cm 是留言 1～3 則：who 是留言的人（照小抄裡會留言的人，寫名字或帳號），t 30 字內，可以加顏文字；他自己回某則留言就多寫一則，who 寫「我」，re 寫那則在 cm 裡的位置（從 0 開始的數字）。
    - reply：回 threads.recent 裡已經有的留言，0～3 則，沒有就給 []。寫成 {"post":"h3","re":"c5","who":"我","t":"…"}：who 寫「我」＝他自己回，也可以是配角回；t 30 字內；不要回自己的留言，不要重複已經有的留言。${thMine.length ? `\n   - ${me} 剛剛在他的脆留言了：${thMine.join('、')}。他會看到，要不要回、怎麼回由他決定（有時他回、有時配角回、有時不回）。` : ''}${thLikes.length ? `\n   - ${me} 剛剛按了這幾篇的愛心：「${thLikes.join('」「')}」。他會知道，要不要有反應（手記、下一篇、回留言時提）由他決定，大多時候是默默知道。` : ''}
-   - 不要重複 threads.recent 裡已經發過的內容。
+   - 不要重複 threads.recent 裡已經發過的內容；每篇寫法也換一換，開頭和句型不要跟 threads.recent 任何一篇一樣。${thHabit.length ? `最近幾篇${thHabit.join('、')}，這次不要這樣寫。` : ''}
 17. secret：「二〇二六機密企劃」，他手機裡唯一上鎖的資料夾，放他偷偷為 ${me} 準備的計畫，慢慢地、一點一點寫。頁面：place 想帶她去的地方、sweet 甜點練習簿、wed 婚紗與婚禮筆記、sur 還沒揭曉的驚喜、prop 求婚腳本（只有一份）；另外有「賓果作戰筆記」，格子是固定的（secret.bingoLeft 是還沒完成的格子）。
    - op：這次最多動 1 處；不用每次都動，沒有就給 null。四種寫法：
      {"act":"add","tab":"place","title":"","note":""}：在某一頁新增一條。title 20 字內；note 是準備筆記，60 字內，可以空。sur 要多寫 "when"（打算揭曉的日子，像 "3/28"），驚喜的內容 ${me} 打開也看不到。已經做完才補寫的（像已經發生過的事）加 "done":true。prop 已經有了就不能再加。
@@ -2343,9 +2373,76 @@ ${lineRule(me)}
     threads: (s) => (s.th ? `${s.th.seq}/${s.th.rseq}` : ''),
     secret: (s) => (s.sec ? `${s.sec.seq}/${s.sec.nseq}/${s.sec.slip}/${s.sec.items.filter((x) => x.hid).length}` : ''),
   };
+  // 🆕 App 裡的「這條是新的」（v0.22.0）：更新前後比一比，他這次新增或改過的那一條 → 左邊一條 App 色直線
+  // 果果滑到、看了 1.2 秒就淡掉；沒看到，下次打開還在。不跟心聲小點（瀏覽器、音樂）、主畫面小點、拾光手記小點、機密企劃、LINE 未讀混在一起
+  // 比的只有他寫的欄位（果果按的愛心、解鎖、看過不算）；備忘錄只算新增的那則（勾掉照舊重播）
+  const NWS = {
+    memo: (s) => s.memo.notes.map((n) => [n.id, '']),
+    trivia: (s) => s.grains.items.map((x) => [x.id, '']),
+    web: (s) => s.web.items.map((x) => [x.id, `${x.q}|${x.mur || ''}|${x.secret ? 1 : 0}`]),
+    cal: (s) => s.cal.items.map((x) => [x.id, `${x.day}|${x.time}|${x.title}|${x.body}`]),
+    shop: (s) => [...s.shop.items.map((x) => [x.id, `${x.name}|${x.price}|${x.stamp || ''}|${x.secret ? 1 : 0}`]), ...s.shop.card.map((x) => [x.id, `${x.v}|${x.lock ? 1 : 0}`])],
+    food: (s) => s.food.items.map((x) => [x.id, `${x.name}|${x.mark}|${x.note}|${x.lock}`]),
+    cam: (s) => s.cam.items.map((x) => [x.id, '']),
+    phone: (s) => [...s.tel.calls.map((x) => [x.id, '']), ...s.tel.vm.map((x) => [x.id, x.keep ? '1' : ''])],
+    music: (s) => s.mus.lists.flatMap((l) => l.songs.map((x) => [x.id, x.mur || ''])),
+    album: (s) => s.alb.photos.map((p) => [p.id, `${p.folder}|${p.note || ''}`]),
+    threads: (s) => s.th.posts.map((p) => [p.id, p.cm.filter((c) => !c.mine).map((c) => c.id).join()]),
+  };
+  const nwSnap = (s) => Object.fromEntries(Object.entries(NWS).map(([k, f]) => { try { return [k, new Map(f(s).map(([id, g]) => [String(id), g]))]; } catch (e) { return [k, null]; } }));
+  function nwMark(s, before) {
+    if (!s.nw || typeof s.nw !== 'object') s.nw = {};
+    const now = nwSnap(s);
+    Object.keys(NWS).forEach((k) => {
+      const a = before[k], b = now[k];
+      if (!a || !b) return;
+      const add = [...b].filter(([id, g]) => !a.has(id) || a.get(id) !== g).map(([id]) => id);
+      const keep = (Array.isArray(s.nw[k]) ? s.nw[k] : []).filter((id) => b.has(id)); // 上次的還沒看到 → 留著；被刪掉的拿掉
+      s.nw[k] = [...new Set([...keep, ...add])].slice(-40);
+    });
+  }
+  const nwHas = (app, id) => { const L = S().nw?.[app]; return Array.isArray(L) && L.includes(String(id)); };
+  const nwc = (app, id) => (nwHas(app, id) ? ' ap-nw' : '');
+  // 行事曆、日常物事：新的那條可能在別天／別的分頁 → 打開時先選到它（行事曆挑最近還沒過的那件；日常物事先看現在這頁有沒有）
+  function nwFirst(id) {
+    const s = S(), L = s.nw?.[id];
+    if (!Array.isArray(L) || !L.length) return null;
+    if (id === 'cal') {
+      const n = storyNow(), xs = s.cal.items.filter((x) => L.includes(String(x.id)) && kShow(x, n)).sort(kSort);
+      return (xs.find((x) => !kPast(x, n)) || xs[xs.length - 1])?.id || null;
+    }
+    if (id === 'shop') {
+      const H = s.shop, n = storyNow(), its = H.items.filter((x) => L.includes(String(x.id)) && shopShow(x, n)), cs = H.card.filter((x) => L.includes(String(x.id)));
+      if (shopTab === 'her' ? cs.length : its.some((x) => x.tab === shopTab)) return null; // 這頁就有新的：不用換頁
+      return its[0]?.id || cs[0]?.id || null;
+    }
+    return null;
+  }
+  const nwObs = {};
+  function nwWatch(app) {
+    nwObs[app]?.disconnect(); nwObs[app] = null;
+    const v = root && root.querySelector(`.ap-view[data-app="${app}"]`);
+    if (!v || v.hidden || typeof IntersectionObserver === 'undefined') return;
+    const vs = v.querySelector('.ap-vs'), els = vs.querySelectorAll('.ap-nw:not(.ap-nw-gone)');
+    if (!els.length) return;
+    const tm = new Map();
+    const ob = new IntersectionObserver((es) => es.forEach((en) => {
+      const el = en.target;
+      if (!en.isIntersecting) { clearTimeout(tm.get(el)); tm.delete(el); return; }
+      if (tm.has(el)) return;
+      tm.set(el, setTimeout(() => { tm.delete(el); if (v.hidden || root.hidden || !el.isConnected) return; ob.unobserve(el); nwSeen(el, app); }, 1200));
+    }), { root: vs, threshold: 0.6 });
+    els.forEach((el) => ob.observe(el));
+    nwObs[app] = ob;
+  }
+  function nwSeen(el, view) {
+    const app = el.classList.contains('ap-gr') ? 'trivia' : view, id = String(el.dataset.id || ''), N = S().nw;
+    if (N && Array.isArray(N[app]) && N[app].includes(id)) { N[app] = N[app].filter((x) => x !== id); save(); }
+    el.classList.add('ap-nw-gone');
+  }
   const hsig = (s) => Object.fromEntries(Object.entries(HSIG).map(([k, f]) => { try { return [k, String(f(s))]; } catch (e) { return [k, '']; } }));
   function apply(o) {
-    const s = S(), L = s.lock, sig0 = hsig(s);
+    const s = S(), L = s.lock, sig0 = hsig(s), nw0 = nwSnap(s);
     const W = Array.isArray(o.weather) ? o.weather.filter((w) => w && w.place).slice(0, 2) : [];
     if (W.length === 2) L.weather = W.map((w) => ({ place: clean(w.place, 8), temp: clean(w.temp, 6), extra: clean(w.extra, 8) }));
     const pct = (v, old) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(1, Math.min(100, n)) : old; };
@@ -2377,6 +2474,7 @@ ${lineRule(me)}
     s.unseen = true;
     s.unseenMine = s.notes.some((x) => x.mine) || nextEv()?.cat === 'her';
     const sig1 = hsig(s); Object.keys(sig1).forEach((k) => { if (sig1[k] !== sig0[k]) s.hdot[k] = true; });
+    nwMark(s, nw0); // 🆕 App 裡「這條是新的」
   }
 
   // ===== LINE：小手機更新那邊（他跟別人的聊天、爸、小鎖被偷看、通知；第 53 窗）=====
