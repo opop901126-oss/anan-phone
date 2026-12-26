@@ -1,4 +1,4 @@
-// 安安的小手機 v0.22.2（🌾 拾穗說過了馬上標：他回完一則就比對剛剛塞給他的那一穗，講到了當場補上圓圈，不用等下次自動更新，免得同一穗一直被塞、他重講；以下是 v0.22.1 的說明）（🧵 Threads 像一般人的脆：留白是他的風格但篇篇不一樣、偶爾放閃、常常拍到果果；照片說明拍到人寫是誰在做什麼；不再給他看舊貼文全文，只給主題，沒有模子可抄；以下是 v0.22.0 的說明）（🆕 App 裡「這條是新的」：他這次新增或改過的那一條左邊一條 App 色直線，打開 App 自動滑到第一條新的、閃一下，滑到看過就淡掉；🧵 Threads 每篇開頭和句型換一換，最近黏住的寫法會被點名；🔐 機密企劃驚喜揭曉＝蓋「完」，以前揭曉過的補上；以下是 v0.21.0 的說明）（💾 雲端備份：每天第一次進到他的主聊天室，把主聊天和小手機資料壓縮後存進 Supabase 私人桶子，留 7 天，設定可下載；拾光手記：上次的草稿多半這次寫完；以下是 v0.20.2 的說明）（🛡️ 存檔守門員：要存的聊天突然少一大截〔例 1768 則 → 0 則〕先擋下來問她；自動更新的計數在聊天還沒讀完時不存檔；以下是 v0.20.1 的說明）（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
+// 安安的小手機 v0.22.3（🌾 拾穗漏標修好：酒館在背後試算（dry run）時不重挑拾穗，免得比對拿錯那一穗；打開聊天室時回頭看最近 60 則他寫的，講過卻漏標的補上圓圈；以下是 v0.22.2 的說明）（🌾 拾穗說過了馬上標：他回完一則就比對剛剛塞給他的那一穗，講到了當場補上圓圈，不用等下次自動更新，免得同一穗一直被塞、他重講；以下是 v0.22.1 的說明）（🧵 Threads 像一般人的脆：留白是他的風格但篇篇不一樣、偶爾放閃、常常拍到果果；照片說明拍到人寫是誰在做什麼；不再給他看舊貼文全文，只給主題，沒有模子可抄；以下是 v0.22.0 的說明）（🆕 App 裡「這條是新的」：他這次新增或改過的那一條左邊一條 App 色直線，打開 App 自動滑到第一條新的、閃一下，滑到看過就淡掉；🧵 Threads 每篇開頭和句型換一換，最近黏住的寫法會被點名；🔐 機密企劃驚喜揭曉＝蓋「完」，以前揭曉過的補上；以下是 v0.21.0 的說明）（💾 雲端備份：每天第一次進到他的主聊天室，把主聊天和小手機資料壓縮後存進 Supabase 私人桶子，留 7 天，設定可下載；拾光手記：上次的草稿多半這次寫完；以下是 v0.20.2 的說明）（🛡️ 存檔守門員：要存的聊天突然少一大截〔例 1768 則 → 0 則〕先擋下來問她；自動更新的計數在聊天還沒讀完時不存檔；以下是 v0.20.1 的說明）（顏文字不再變框框：疊小記號的字、泰文貓掌 ฅ 交給 Noto Sans 畫，原文不動；以下是 v0.20.0 的說明）（雲端安安第 4 步：雲端的他主動寫的 LINE，小手機打開酒館、打開小手機、每 5 分鐘來收一次，照時間放進你們的聊天室〔未讀＋淺綠點，不跳鎖定畫面〕；LINE 翻世界書時把 {{user}}／{{char}} 換成名字；以下是 v0.19.0 的說明）（雲端安安第 2 步：把 LINE 安安讀的那份小信送上雲端〔Supabase anan-cloud〕，他 LINE 回好、打開酒館時自動同步，內容沒變就不重傳；門鎖密碼只存在酒館設定；以下是 v0.18.0 的說明）（拾穗小紙條：劇情的他會偷偷知道 1 則還沒說給她聽的拾穗，隨機挑、新撿的機率高一點，不出現在聊天裡，設定可關；以下是 v0.17.4 的說明）（LINE 世界書：放不下的條目跳過、不再整個停掉；備忘錄：置頂變短、舊的收進最下面的「收藏」，他自己收，超過 12 則程式幫忙收；拾光手記：劇情最新那天攤開、過完的天收成一行點了展開；凌晨 0～5 點算前一天；今天看狀態欄 ⏳；草稿記自己的日期；這次有新的那天先打開＋小點）：鎖定畫面＋主畫面三頁＋每 N 則自動更新＋備忘錄＋拾穗小集＋瀏覽器＋行事曆＋日常物事＋餵食指南＋拾光手記＋相機＋電話＋音樂＋相簿＋Threads＋2026機密企劃＋主畫面小點＋LINE（照安安自己說的規則排版）
 // 照片和內容都存在酒館的設定裡（妳自己的伺服器），不會出現在這個公開倉庫
 (function () {
   const MOD = 'anan_phone';
@@ -2695,12 +2695,22 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     let n = 0; q.forEach((x) => { if (t.includes(x)) n++; });
     return n >= Math.max(6, Math.ceil(q.size * 0.15));
   }
-  function grainHeard() {
-    if (!grainPut || !isOwner()) return;
-    const G = S().grains, g = G.items.find((x) => x.id === grainPut);
+  function grainHeard(id) {
+    if (!id || !isOwner()) return;
+    const G = S().grains, g = G.items.find((x) => x.id === id);
     const m = (ctx().chat || []).slice(-1)[0];
     if (!g || g.told || !m || m.is_user || m.is_system) return;
-    if (grainSaid(m.mes, g)) { g.told = true; grainPut = ''; save(); if (root && !root.hidden) paint(); }
+    if (grainSaid(m.mes, g)) { g.told = true; if (grainPut === id) grainPut = ''; save(); if (root && !root.hidden) paint(); }
+  }
+  // v0.22.3：以前漏標的補上 → 看最近 60 則他寫的，哪一穗講過了就標
+  function grainCatch() {
+    if (!isOwner()) return;
+    const left = S().grains.items.filter((g) => !g.told);
+    if (!left.length) return;
+    const ms = (ctx().chat || []).filter((m) => m && !m.is_user && !m.is_system).slice(-60);
+    let n = 0;
+    left.forEach((g) => { if (ms.some((m) => grainSaid(m.mes, g))) { g.told = true; n++; } });
+    if (n) { save(); if (root && !root.hidden) paint(); }
   }
   function grainNote(type) {
     const c = ctx();
@@ -2932,8 +2942,9 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
   }
 
   function onMessage() {
+    const put = grainPut; // 先記住這則塞給他的是哪一穗，後面怎麼重挑都不會拿錯
     setTimeout(() => {
-      try { grainHeard(); } catch (e) { console.warn('[anan_phone] 拾穗比對失敗', e); }
+      try { grainHeard(put); } catch (e) { console.warn('[anan_phone] 拾穗比對失敗', e); }
       status();
       const a = S().auto;
       if (a.on && isOwner() && left() === 0) runUpdate(false);
@@ -2946,7 +2957,8 @@ ${peeked.length ? `   - ${me} 剛剛解鎖、偷看了他鎖起來的訊息：${
     es.on(E.MESSAGE_RECEIVED, onMessage);
     [E.MESSAGE_SENT, E.MESSAGE_DELETED, E.CHAT_CHANGED].forEach((t) => t && es.on(t, () => setTimeout(() => status(), 300)));
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => setTimeout(() => { if (ctx().chatMetadata?.world_info || S().sec.book) secLoad(); }, 600));
-    if (E.GENERATION_STARTED) es.on(E.GENERATION_STARTED, (type) => grainNote(type)); // 拾穗小紙條：每次生成前重新挑一則
+    if (E.GENERATION_STARTED) es.on(E.GENERATION_STARTED, (type, opt, dry) => { if (!dry) grainNote(type); }); // 拾穗小紙條：每次生成前重新挑一則；酒館背後試算（dry）不算
+    if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => setTimeout(() => { try { grainCatch(); } catch (e) { console.warn('[anan_phone] 拾穗補標失敗', e); } }, 3000));
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => cloudSoon(2500)); // ☁️ 打開酒館（會進到上次的聊天室）、換到他的聊天室：順手同步小信
     if (E.CHAT_CHANGED) es.on(E.CHAT_CHANGED, () => bakSoon(9000)); // 💾 每天第一次進到他的主聊天室：等聊天讀完再備份
     es.on(E.MESSAGE_RECEIVED, () => bakSoon(5000)); // 💾 酒館一直開著過了半夜：他回覆時也看一下今天備份了沒
